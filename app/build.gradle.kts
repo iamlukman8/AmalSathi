@@ -18,10 +18,23 @@ android {
         versionName = "1.$buildNumber"
     }
 
+    // On GitHub the signing key is created once and kept in the Actions cache (never in the code),
+    // so every new build can update the installed app. Local builds use the debug key.
+    val ciKeystore = System.getenv("AMAL_KEYSTORE")
+    signingConfigs {
+        if (ciKeystore != null) {
+            create("ci") {
+                storeFile = file(ciKeystore)
+                storePassword = System.getenv("AMAL_KS_PASS")
+                keyAlias = "amal"
+                keyPassword = System.getenv("AMAL_KS_PASS")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Signed with the build machine's debug key so the release APK installs out of the box.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (ciKeystore != null) signingConfigs.getByName("ci") else signingConfigs.getByName("debug")
             isMinifyEnabled = false
         }
     }

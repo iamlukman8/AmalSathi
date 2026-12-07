@@ -19,6 +19,8 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import org.json.JSONObject
+import java.io.File
+import java.lang.ref.WeakReference
 
 /** Shows the Amal Sathi page (assets/index.html) and gives it phone features through AmalNative. */
 class MainActivity : Activity() {
@@ -29,9 +31,27 @@ class MainActivity : Activity() {
     private var pendingGoto: String? = null
     private var loaded = false
 
+    companion object {
+        @Volatile
+        private var current: WeakReference<MainActivity>? = null
+
+        /** Installer results go back to the page's update screen. */
+        fun report(state: String, msg: String, code: Int) {
+            current?.get()?.js(
+                "window.amalDl&&amalDl({state:${JSONObject.quote(state)},code:$code,msg:${JSONObject.quote(msg)}})"
+            )
+        }
+    }
+
+    fun js(code: String) {
+        runOnUiThread { if (::web.isInitialized) web.evaluateJavascript(code, null) }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        current = WeakReference(this)
+        File(cacheDir, "update.apk").delete()
         Reminders.ensureChannel(this)
 
         web = WebView(this)
@@ -66,6 +86,11 @@ class MainActivity : Activity() {
         handle(intent)
         askNotifFirstTime()
         Reminders.scheduleAll(this)
+    }
+
+    override fun onDestroy() {
+        if (current?.get() === this) current = null
+        super.onDestroy()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -131,6 +156,9 @@ class MainActivity : Activity() {
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun legacyCode(info: android.content.pm.PackageInfo): Long = info.versionCode.toLong()
+
     private fun openAppSettings() {
         try {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
@@ -194,6 +222,68 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun openApp() {
             runOnUiThread { openAppSettings() }
+        }
+
+        @JavascriptInterface
+        fun appInfo(): String {
+            val info = packageManager.getPackageInfo(packageName, 0)
+            val code = if (Build.VERSION.SDK_INT >= 28) info.longVersionCode else legacyCode(info)
+            return JSONObject().put("code", code).put("name", info.versionName ?: "").toString()
+        }
+
+        /** Fetches text from the app's own repository; answers through window.amalFetched(id, ok, text). */
+        @JavascriptInterface
+        fun fetch(url: String, id: String) {
+            Thread {
+                val (ok, body) = try {
+                    Pair(true, Updater.getText(url))
+                } catch (e: Exception) {
+                    Pair(false, e.message ?: "network")
+                }
+                js("window.amalFetched&&amalFetched(${JSONObject.quote(id)},$ok,${JSONObject.quote(body)})")
+            }.start()
+        }
+
+        /** Downloads a new APK from the repository's releases and starts installing it. */
+        @JavascriptInterface
+        fun downloadUpdate(url: String) {
+            if (!Updater.allowed(url)) return
+            if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                runOnUiThread {
+                    try {
+                        startActivity(
+                            Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
+                        )
+                    } catch (e: Exception) {
+                        openAppSettings()
+                    }
+                }
+                report("perm", "", 0)
+                return
+            }
+            Thread {
+                try {
+                    val apk = Updater.download(applicationContext, url) { p ->
+                        js("window.amalDl&&amalDl({state:'progress',p:$p})")
+                    }
+                    report("install", "", 0)
+                    Updater.install(applicationContext, apk)
+                } catch (e: Exception) {
+                    report("fail", e.message ?: "", -1)
+                }
+            }.start()
+        }
+
+        @JavascriptInterface
+        fun openUrl(url: String) {
+            if (!url.startsWith("https://") && !url.startsWith("tel:")) return
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                } catch (e: Exception) {
+                    // No app to open it.
+                }
+            }
         }
 
         @JavascriptInterface

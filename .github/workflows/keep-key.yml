@@ -1,0 +1,21 @@
+# GitHub removes cache entries that are not used for 7 days.
+# This small job touches the signing key every few days so in-app updates keep working.
+name: Keep signing key
+
+on:
+  schedule:
+    - cron: '23 4 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore the signing key
+        id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.amal-key
+          key: amal-signing-key-v1
+      - name: Report
+        run: echo "signing key found: ${{ steps.key.outputs.cache-hit }}"

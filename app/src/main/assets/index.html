@@ -147,6 +147,8 @@ h2{font-size:22px;line-height:1.2;margin:0}
 .dock .blob.st{animation:goo .6s ease}
 @keyframes goo{40%{border-radius:40% 60% 55% 45%/60% 40% 60% 40%}}
 html.lite .dock{background:#18224d}
+.dock .dot{position:absolute;top:7px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--rd);box-shadow:0 0 10px var(--rd);display:none;z-index:2}
+.dock button.upd .dot{display:block;animation:tw 1.6s ease-in-out infinite}
 </style>
 <nav class="dock glass" id="tabs" role="tablist" aria-label="অংশ">
  <span class="blob" id="blob" aria-hidden="true"></span>
@@ -154,7 +156,7 @@ html.lite .dock{background:#18224d}
  <button role="tab" data-tab="lib" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.6 6-1.6 9.5.8v13.5c-3.5-2.4-6.5-2.4-9.5-.8zM21.5 5.5c-3-1.6-6-1.6-9.5.8v13.5c3.5-2.4 6.5-2.4 9.5-.8z"/></svg>দোয়া</button>
  <button role="tab" data-tab="tas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.5" stroke-width="3.2" stroke-dasharray="0.1 3.3"/><path d="M12 16.8v3.4M10 21.5h4"/></svg>তাসবিহ</button>
  <button role="tab" data-tab="rem" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5v-5a6 6 0 1 1 12 0v5l1.8 1.8H4.2zM10 21h4"/></svg>রিমাইন্ডার</button>
- <button role="tab" data-tab="x" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16.2v.3"/></svg>সতর্কতা</button>
+ <button role="tab" data-tab="set" aria-selected="false"><i class="dot" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>সেটিংস</button>
 </nav>
 
 <style>
@@ -237,6 +239,19 @@ html.lite .dock{background:#18224d}
 .tl{list-style:none;padding:0;margin:8px 0 0}
 .tl li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .tl b{text-align:right}
+.g.nw{background:linear-gradient(135deg,#ffe2a1,#ffc46a);color:#2a1700}
+.kvr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.kvr span{color:var(--mut)}
+.kvr b{text-align:right}
+.tel{color:var(--tq);text-decoration:none;white-space:nowrap}
+.okline{color:var(--tq);margin:10px 0 0;font-weight:600}
+.nl{margin:6px 0 0;padding-left:20px}
+.ab{display:flex;gap:14px;align-items:center;margin:6px 0 10px}
+.ab svg{width:66px;height:66px;flex:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
+.ab .an{display:block;font-size:21px;line-height:1.2}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.xlink{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;margin:12px 0 0}
+.xlink p{margin:0;font-size:15px}
 </style>
 
 <script>
@@ -346,7 +361,7 @@ let day=todayKey();
 let cnt=LS.get('amal:c:'+day)||{};
 let fired=LS.get('amal:f:'+day)||{};
 let tab='today',tasSel='daily:istighfar',PT={},lastFocus=null;
-const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+let byId=Object.fromEntries(D.map(d=>[d.id,d]));
 const tz=-new Date().getTimezoneOffset()/60;
 const NAT=window.AmalNative||null;
 const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -356,6 +371,65 @@ function applyLite(){root.classList.toggle('lite',!!lite)}applyLite();
 const fxOn=()=>!lite&&!RM;
 function natSt(){try{return JSON.parse(NAT.status())}catch(e){return {notif:false,exact:false}}}
 function syncNat(){if(!NAT)return;try{const c=CITY[set.city]||CITY.dhaka;NAT.sync(JSON.stringify({lat:c[1],lng:c[2],rem}))}catch(e){}}
+
+/* online updates: new duas and fixes come from updates/content.json in the app's GitHub repository;
+   a new app version comes from its latest release. Content is data only and always shown as text. */
+const REPO='iamlukman8/AmalSathi';
+const C_URL=`https://raw.githubusercontent.com/${REPO}/main/updates/content.json`;
+const R_URL=`https://api.github.com/repos/${REPO}/releases/latest`;
+const BUNDLED={"version": 1, "date": "২০২৬-১২-০৭", "title": "আপডেট সিস্টেম চালু ও সাইয়্যিদুল ইস্তিগফার যোগ", "notes": ["অ্যাপে অনলাইন আপডেট চালু হয়েছে: নতুন দোয়া ও সংশোধন এখন থেকে নিজে নিজে চলে আসবে।", "সকাল ও সন্ধ্যার আমলে যোগ হয়েছে সাইয়্যিদুল ইস্তিগফার (সহিহ বুখারি ৬৩০৬)।"], "duas": [{"id": "sayyid", "c": "mae", "t": "সাইয়্যিদুল ইস্তিগফার (ক্ষমা প্রার্থনার শ্রেষ্ঠ দোয়া)", "ar": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "bn": "আল্লাহুম্মা আনতা রাব্বি, লা ইলাহা ইল্লা আনতা, খালাকতানি ওয়া আনা আবদুকা, ওয়া আনা আলা আহদিকা ওয়া ওয়া'দিকা মাসতাতা'তু, আউযু বিকা মিন শাররি মা সানা'তু, আবু-উ লাকা বিনি'মাতিকা আলাইয়া, ওয়া আবু-উ বিযামবি, ফাগফিরলি, ফাইন্নাহু লা ইয়াগফিরুয যুনুবা ইল্লা আনতা।", "m": "হে আল্লাহ, আপনি আমার রব, আপনি ছাড়া কোনো ইলাহ নেই। আপনি আমাকে সৃষ্টি করেছেন, আমি আপনার বান্দা। আমি সাধ্যমতো আপনার অঙ্গীকার ও প্রতিশ্রুতির ওপর আছি। আমি যা করেছি তার অনিষ্ট থেকে আপনার আশ্রয় চাই। আমার প্রতি আপনার নিয়ামত স্বীকার করছি, আর আমার গুনাহও স্বীকার করছি; তাই আমাকে ক্ষমা করুন, কারণ আপনি ছাড়া কেউ গুনাহ ক্ষমা করতে পারে না।", "w": "সকালে ১ বার ও সন্ধ্যায় ১ বার", "f": "দৃঢ় বিশ্বাসের সাথে দিনে পড়ে সন্ধ্যার আগে মারা গেলে সে জান্নাতি; রাতে পড়ে সকালের আগে মারা গেলেও জান্নাতি।", "src": "সহিহ বুখারি ৬৩০৬ (শাদ্দাদ ইবনে আউস রা.)", "g": "s", "s": {"morning": 1, "evening": 1}, "fx": true}], "remove": [], "caution": []};
+let upd=Object.assign({checked:0,cver:0,rel:null,newIds:[],err:'',cat:0},LS.get('amal:upd')||{});
+const saveUpd=()=>LS.set('amal:upd',upd);
+let APP=null;try{if(NAT&&NAT.appInfo)APP=JSON.parse(NAT.appInfo())}catch(e){}
+const CBK={};
+window.amalFetched=(id,ok,txt)=>{const f=CBK[id];if(f){delete CBK[id];f(ok,txt)}};
+function nget(url){return new Promise((res,rej)=>{const to=setTimeout(()=>fin(false,'timeout'),25000);function fin(ok,t){clearTimeout(to);ok?res(t):rej(new Error(t||'network'))}
+ if(NAT&&NAT.fetch){const id='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);CBK[id]=fin;try{NAT.fetch(url,id)}catch(e){delete CBK[id];fin(false,String(e))}}
+ else{try{fetch(url,{cache:'no-store'}).then(r=>r.ok?r.text().then(t=>fin(true,t)):fin(false,'HTTP '+r.status)).catch(e=>fin(false,String(e)))}catch(e){fin(false,String(e))}}})}
+const SLOTIDS=SLOTS.map(x=>x[0]),CATIDS=CATS.map(x=>x[0]);
+const str=(v,max)=>typeof v==='string'&&v.length<=(max||6000)?v:'';
+function cleanDua(o){if(!o||typeof o!=='object')return null;const id=str(o.id,40);if(!/^[a-z0-9_-]{2,40}$/i.test(id))return null;
+ const d={id,c:CATIDS.includes(o.c)?o.c:'need',t:str(o.t,300),ar:str(o.ar),bn:str(o.bn),m:str(o.m),w:str(o.w,400)||'যেকোনো সময়',src:str(o.src,600),g:GR[o.g]?o.g:'g'};
+ if(!d.t||!d.ar||!d.bn||!d.m)return null;
+ if(str(o.f))d.f=str(o.f);if(str(o.nt))d.nt=str(o.nt);
+ if(o.s&&typeof o.s==='object'){const s={};for(const k of Object.keys(o.s)){const n=+o.s[k];if(SLOTIDS.includes(k)&&n>=1&&n<=1000)s[k]=Math.round(n)}if(Object.keys(s).length)d.s=s}
+ const n=+o.n;if(n>=1&&n<=1000)d.n=Math.round(n);if(o.o)d.o=1;if(o.fx)d.fx=1;return d}
+function mergeContent(c){if(!c||typeof c!=='object'||!(+c.version>0))return false;
+ (Array.isArray(c.remove)?c.remove:[]).forEach(id=>{const i=D.findIndex(x=>x.id===id);if(i>=0)D.splice(i,1)});
+ (Array.isArray(c.duas)?c.duas:[]).forEach(o=>{const d=cleanDua(o);if(!d)return;const i=D.findIndex(x=>x.id===d.id);if(i>=0)D[i]=d;else D.push(d)});
+ (Array.isArray(c.caution)?c.caution:[]).forEach(a=>{if(!Array.isArray(a))return;const cl=str(a[0],400),v=str(a[1],1200),go=str(a[2],40);if(cl&&v&&!X.some(x=>x[0]===cl))X.push([cl,v,go])});
+ byId=Object.fromEntries(D.map(d=>[d.id,d]));return true}
+function adopt(c,announce){if(!c||typeof c!=='object'||!(+c.version>0))return false;
+ /* updates add up: everything earlier updates added stays unless a later one removes or replaces it */
+ const prev=LS.get('amal:content'),rm=new Set(Array.isArray(c.remove)?c.remove:[]),cd=Array.isArray(c.duas)?c.duas:[],cids=new Set(cd.map(o=>o&&o.id));
+ const acc={version:+c.version,duas:(prev&&Array.isArray(prev.duas)?prev.duas:[]).filter(o=>o&&!rm.has(o.id)&&!cids.has(o.id)).concat(cd),
+  remove:[...new Set([...(prev&&Array.isArray(prev.remove)?prev.remove:[]),...rm])].filter(id=>!cids.has(id)),
+  caution:(prev&&Array.isArray(prev.caution)?prev.caution:[]).concat(Array.isArray(c.caution)?c.caution:[])};
+ if(!mergeContent(acc))return false;LS.set('amal:content',acc);const v=+c.version;
+ if(v>upd.cver){upd.cver=v;upd.ctitle=str(c.title,300);upd.cdate=str(c.date,40);upd.cnotes=(Array.isArray(c.notes)?c.notes:[]).map(n=>str(n,600)).filter(Boolean).slice(0,20);upd.newIds=(Array.isArray(c.duas)?c.duas:[]).map(o=>o&&o.id).filter(Boolean);upd.cat=Date.now();saveUpd();
+  if(announce)toast('নতুন আপডেট যোগ হয়েছে: '+(upd.ctitle||('আপডেট #'+bn(v))),'tab:set')}
+ return true}
+{const st=LS.get('amal:content');let base=st;if(BUNDLED&&(!st||+BUNDLED.version>+st.version))base=BUNDLED;if(base)adopt(base,false)}
+const isNew=id=>upd.newIds&&upd.newIds.includes(id)&&Date.now()-(upd.cat||0)<14*864e5;
+let chkBusy=false,chkMsg='';
+const relNew=()=>!!(APP&&upd.rel&&upd.rel.code>APP.code&&upd.rel.url);
+function dockBadge(){const b=document.querySelector('#tabs [data-tab="set"]');b&&b.classList.toggle('upd',relNew())}
+async function checkUpdates(manual){if(chkBusy)return;chkBusy=true;chkMsg=manual?'চেক করা হচ্ছে…':'';if(tab==='set')render(false);let okAny=false,err='';
+ try{const c=JSON.parse(await nget(C_URL+'?t='+Date.now()));okAny=true;if(+c.version>upd.cver){adopt(c,true);if(tab!=='set')render(false)}}catch(e){err=String(e.message||e)}
+ if(NAT){try{const r=JSON.parse(await nget(R_URL));okAny=true;const m=/(\d+)/.exec(r.tag_name||'');const code=m?+m[1]:0;const asset=(r.assets||[]).find(a=>/\.apk$/i.test(a.name||''));
+  const had=upd.rel&&upd.rel.code;upd.rel={code,tag:str(r.tag_name,60),notes:str(r.body,3000),url:asset?str(asset.browser_download_url,500):''};
+  if(APP&&code>APP.code&&upd.rel.url&&had!==code)toast('নতুন অ্যাপ ভার্সন এসেছে (বিল্ড '+bn(code)+')','tab:set')}catch(e){err=err||String(e.message||e)}}
+ upd.checked=Date.now();upd.err=okAny?'':err;saveUpd();chkBusy=false;
+ chkMsg=manual?(okAny?'চেক করা হয়েছে ✓':'আপডেট সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট সংযোগ দেখুন।'):'';
+ dockBadge();if(tab==='set')render(false)}
+let dl={state:'',p:0,msg:'',code:0};
+window.amalDl=s=>{dl=Object.assign({},dl,s||{});const bar=document.querySelector('#dlbar'),st=document.querySelector('#dlst');
+ if(tab==='set'&&bar&&dl.state==='progress'){bar.style.display='';bar.querySelector('i').style.width=dl.p+'%';st&&(st.textContent=dlText());return}
+ if(tab==='set')render(false)};
+function dlText(){switch(dl.state){case 'perm':return 'এই অ্যাপকে "Install unknown apps" অনুমতি দিন, তারপর ফিরে এসে আবার "ডাউনলোড ও ইনস্টল" চাপুন।';case 'progress':return 'ডাউনলোড হচ্ছে… '+bn(dl.p||0)+'%';case 'install':return 'ইনস্টল হচ্ছে…';case 'confirm':return 'ফোনের পর্দায় "আপডেট / Update" চেপে নিশ্চিত করুন।';case 'done':return 'আপডেট সম্পন্ন ✓';
+ case 'fail':return (dl.code===5||dl.code===7||/signature|conflict|incompatible/i.test(dl.msg||''))?'ফোনের পুরোনো অ্যাপটা অন্য চাবিতে সাইন করা, তাই সরাসরি আপডেট হচ্ছে না। একবার পুরোনো অ্যাপ আনইনস্টল করে নিচের বোতাম থেকে নতুনটা ইনস্টল করুন; এরপর থেকে এখান থেকেই আপডেট হবে।':'আপডেট করা যায়নি'+(dl.msg?' ('+dl.msg+')':'')+'। নিচের বোতাম থেকে ব্রাউজারে ডাউনলোড করে দেখুন।';
+ default:return ''}}
+function ago(ts){const m=Math.round((Date.now()-ts)/60000);if(m<1)return 'এইমাত্র';if(m<60)return bn(m)+' মিনিট আগে';if(m<1440)return bn(Math.round(m/60))+' ঘণ্টা আগে';return bn(Math.round(m/1440))+' দিন আগে'}
 
 const nowH=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
 const hm=s=>{const [a,b]=String(s||'0:0').split(':').map(Number);return (a||0)+(b||0)/60};
@@ -402,7 +476,7 @@ if('ResizeObserver' in window){const skyRO=new ResizeObserver(drawSky);skyRO.obs
 /* rows + counter */
 function short(a){return a.length>46?a.slice(0,46)+'…':a}
 function rowHTML(d,s){const k=s+':'+d.id,t=tgOf(k,d,s),c=cnt[k]||0,ok=c>=t,p=Math.min(100,Math.round(c/t*100));
- return `<li class="row" tabindex="0" data-open="${d.id}" data-slot="${s}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${bn(t)} বার${d.o?' • ঐচ্ছিক':''} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i></span></div><button class="inc${ok?' done':''}" style="--p:${p}" data-inc="${k}" aria-label="${esc(d.t)}: ${bn(c)}/${bn(t)} — এক বাড়ান"><span>${ok?'✓':bn(c)+'/'+bn(t)}</span></button></li>`}
+ return `<li class="row" tabindex="0" data-open="${d.id}" data-slot="${s}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${bn(t)} বার${d.o?' • ঐচ্ছিক':''} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i>${isNew(d.id)?' <i class="g nw">নতুন</i>':''}</span></div><button class="inc${ok?' done':''}" style="--p:${p}" data-inc="${k}" aria-label="${esc(d.t)}: ${bn(c)}/${bn(t)} — এক বাড়ান"><span>${ok?'✓':bn(c)+'/'+bn(t)}</span></button></li>`}
 const STEPS=[1,3,7,10,11,21,33,40,70,99,100,200,300,500,1000];
 function ctrHTML(k,d,s,fx){fx=fx||{};const t=tgOf(k,d,s),c=cnt[k]||0,big=t>40,nb=big?33:t,lit=big?(c>=t?33:(c>0&&c%33===0?33:c%33)):Math.min(c,t);
  const r=nb>24?7:nb>12?9.5:13,R0=100;let b=`<circle cx="120" cy="120" r="${R0}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/>`;
@@ -419,8 +493,8 @@ function vToday(anim){const cs=curSlot(),[n,t]=slotStat(cs),cw=win(cs);
  SLOTS.forEach(([s,name],i)=>{const [a,b,f]=slotStat(s),w=win(s);h+=`<section class="glass card${A(anim,i+1)}" id="sl-${s}"><div class="sh"><h2>${name}</h2><span class="chip-t">${w[0]}</span><span class="sp">${bn(a)}/${bn(b)} পূর্ণ</span></div><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div><p class="hint">${w[1]}</p><ul class="list">${itemsOf(s).map(d=>rowHTML(d,s)).join('')}</ul></section>`});
  h+=`<section class="glass card pb${A(anim,7)}"><h2>পরিস্থিতি অনুযায়ী</h2><p class="hint">বাইরে যাওয়া, মসজিদ, বিপদ, বদনজর ও বিশেষ প্রয়োজনের দোয়া "দোয়া" অংশে আছে।</p><button class="btn ghost" data-tab="lib">সব দোয়া দেখুন</button></section>`;
  return h+foot()}
-function libList(q,anim){q=(q||'').trim();let h='',i=0;for(const [c,name] of CATS){const it=D.filter(d=>d.c===c&&(!q||(d.t+d.bn+d.m+d.w).includes(q)));if(!it.length)continue;h+=`<section class="glass card${A(anim,i++)}"><h2 class="cath">${name}</h2><ul class="list">${it.map(d=>`<li class="row" tabindex="0" data-open="${d.id}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${esc(d.w)} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i></span></div><span class="chev" aria-hidden="true">›</span></li>`).join('')}</ul></section>`}return h||'<p class="mut">কিছু পাওয়া যায়নি।</p>'}
-function vLib(anim){return `<label for="q" class="mut">খুঁজুন</label><input id="q" class="fld srch" type="search" placeholder="যেমন: ঘুম, বিপদ, সন্তান, দরুদ" autocomplete="off"><div id="libl">${libList('',anim)}</div>`+foot()}
+function libList(q,anim){q=(q||'').trim();let h='',i=0;for(const [c,name] of CATS){const it=D.filter(d=>d.c===c&&(!q||(d.t+d.bn+d.m+d.w).includes(q)));if(!it.length)continue;h+=`<section class="glass card${A(anim,i++)}"><h2 class="cath">${name}</h2><ul class="list">${it.map(d=>`<li class="row" tabindex="0" data-open="${d.id}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${esc(d.w)} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i>${isNew(d.id)?' <i class="g nw">নতুন</i>':''}</span></div><span class="chev" aria-hidden="true">›</span></li>`).join('')}</ul></section>`}return h||'<p class="mut">কিছু পাওয়া যায়নি।</p>'}
+function vLib(anim){return `<div class="glass xlink${A(anim,0)}"><p><b>সতর্কতা:</b> কার্ডের ${bn(X.length)}টি দাবির ভিত্তি নেই</p><button class="btn ghost" data-tab="x">দেখুন</button></div><label for="q" class="mut" style="display:block;margin-top:14px">খুঁজুন</label><input id="q" class="fld srch" type="search" placeholder="যেমন: ঘুম, বিপদ, সন্তান, দরুদ" autocomplete="off"><div id="libl">${libList('',anim)}</div>`+foot()}
 function vTas(anim){const it=itemsOf('daily');const opts=it.map(d=>['daily:'+d.id,d.t.split(' (')[0].split(',')[0]]).concat([['free:free','মুক্ত তাসবিহ']]);
  const [k]=opts.find(o=>o[0]===tasSel)||opts[0];const id=k.split(':')[1],d=byId[id]||null;
  return `<div class="chips" role="group" aria-label="জিকির বাছুন">${opts.map(([v,l])=>`<button class="chip" data-chip="${v}" aria-pressed="${v===k}">${esc(l)}</button>`).join('')}</div>
@@ -440,14 +514,33 @@ function vRem(anim){const R2=[['morning','সকালের আমল','pr',[['
  h+='</section>';
  const on=Object.keys(rem).filter(k=>rem[k].on);
  h+=`<div class="box"><b>${NAT?'আজ যে সময়গুলোতে বাজবে':'ফোনের অ্যালার্মে দেওয়ার জন্য আজকের সময়গুলো'}</b><ul class="tl">${on.length?on.map(k=>`<li><span>${R2.find(x=>x[0]===k)[1]}</span><b>${remTimes(k).map(t=>fmt(t)).join(', ')}</b></li>`).join(''):'<li>কোনো রিমাইন্ডার চালু নেই</li>'}</ul><p class="mut" style="margin:8px 0 0;font-size:14px">${NAT?'নামাজের সময় বদলালে অ্যাপ নিজেই প্রতিদিনের সময় মিলিয়ে নেয়।':'নামাজের সময় প্রতিদিন একটু বদলায়; মাসে একবার অ্যালার্মের সময় মিলিয়ে নিন।'}</p></div>`;
- h+=`<section class="glass card pb${A(anim,2)}"><h2>দেখার ধরন</h2><div class="rm" style="border-top:0"><label class="sw"><input type="checkbox" id="lite" data-lite${lite?' checked':''} aria-label="হালকা মোড"><span></span></label><div class="rt"><b>হালকা মোড</b><span class="mut">পুরোনো বা ধীর ফোনে কাচের ঝাপসা ভাব, চলমান আলো ও অ্যানিমেশন বন্ধ করে অ্যাপ দ্রুত চালায়।</span></div></div></section>`;
  return h+foot()}
-function vX(anim){return `<h2>যেসব দাবির ভিত্তি নেই</h2><p class="hint">আপনার পাঠানো কার্ডের যেসব ফজিলত বা নিয়ম কুরআন-হাদিসে প্রমাণিত নয়, সেগুলো এখানে। এগুলো অ্যাপের দৈনিক আমলে রাখা হয়নি।</p>`+X.map(([c,v,go],i)=>`<article class="glass xc${A(anim,i)}"><p class="cl">কার্ডের দাবি</p><h3>${esc(c)}</h3><p>${esc(v)}</p>${go?`<button class="btn ghost" data-open="${go}">সঠিক দোয়া দেখুন</button>`:''}</article>`).join('')+foot()}
+const LOGO=`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d5bd0"/><stop offset="1" stop-color="#12245e"/></linearGradient><radialGradient id="lg2" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd27a"/><stop offset="1" stop-color="#b5741a"/></radialGradient></defs><rect width="64" height="64" rx="16" fill="url(#lg1)"/><rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(255,255,255,.35)"/><path d="M27.7 13.2A16 16 0 1 0 43.8 33.9A13.2 13.2 0 1 1 27.7 13.2Z" fill="url(#lg2)"/><path d="M45 18l1.3 2.9 2.9 1.3-2.9 1.3L45 26.4l-1.3-2.9-2.9-1.3 2.9-1.3z" fill="#fff"/><circle cx="24" cy="52" r="2.2" fill="#5fe0d3"/><circle cx="32" cy="52" r="2.2" fill="#5fe0d3"/><circle cx="40" cy="52" r="2.2" fill="#5fe0d3"/></svg>`;
+function vSet(anim){let h='<h2>সেটিংস</h2>';
+ h+=`<section class="glass card pb${A(anim,0)}"><h2 class="cath">আপডেট</h2>`;
+ if(NAT)h+=`<div class="kvr"><span>অ্যাপের ভার্সন</span><b>${APP?bn(APP.name||'')+' (বিল্ড '+bn(APP.code)+')':'—'}</b></div>`;
+ h+=`<div class="kvr"><span>দোয়ার ডেটা</span><b>${upd.cver?'আপডেট #'+bn(upd.cver)+(upd.cdate?' • '+esc(upd.cdate):''):'মূল সংস্করণ'}</b></div>`;
+ if(NAT)h+=`<div class="kvr"><span>শেষ চেক</span><b>${upd.checked?ago(upd.checked):'এখনো হয়নি'}</b></div>`;
+ if(relNew()){const r=upd.rel;h+=`<div class="box okb"><b>নতুন ভার্সন এসেছে: বিল্ড ${bn(r.code)}</b>${r.notes?`<p class="mut" style="margin:6px 0 0;white-space:pre-line">${esc(r.notes.slice(0,600))}</p>`:''}<div class="bar" id="dlbar"${dl.state==='progress'?'':' style="display:none"'}><i style="width:${dl.p||0}%"></i></div><p id="dlst" class="mut" style="margin:6px 0 0">${esc(dlText())}</p><p style="margin:10px 0 0"><button class="btn" data-dl${['progress','install'].includes(dl.state)?' disabled':''}>ডাউনলোড ও ইনস্টল</button> ${dl.state==='fail'?`<button class="btn ghost" data-ext="${esc(r.url)}">ব্রাউজারে ডাউনলোড</button>`:''}</p></div>`}
+ else if(NAT&&upd.checked&&!upd.err)h+=`<p class="okline">আপনার অ্যাপ সর্বশেষ ভার্সনে আছে ✓</p>`;
+ if(NAT)h+=`<p style="margin:12px 0 0"><button class="btn ghost" data-chk${chkBusy?' disabled':''}>এখন আপডেট চেক করুন</button></p><p class="mut" style="font-size:14px;margin:6px 0 0">${esc(chkMsg||(upd.err?'শেষবার আপডেট সার্ভারে পৌঁছানো যায়নি।':'ইন্টারনেট থাকলে অ্যাপ খুললেই নতুন দোয়া ও সংশোধন নিজে থেকে যোগ হয়।'))}</p>`;
+ else h+=`<p class="mut" style="font-size:14px;margin:10px 0 0">এটি ওয়েব ভার্সন; নতুন আপডেট এখানে আপনাআপনি চলে আসে। ফোনের অ্যাপে "এখন আপডেট চেক করুন" দিয়ে নতুন দোয়া ও নতুন ভার্সন নেওয়া যায়।</p>`;
+ if(upd.cnotes&&upd.cnotes.length)h+=`<div class="box"><b>সর্বশেষ আপডেটে যা এসেছে${upd.ctitle?': '+esc(upd.ctitle):''}</b><ul class="nl">${upd.cnotes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`;
+ h+='</section>';
+ h+=`<section class="glass card pb${A(anim,1)}"><h2 class="cath">দেখার ধরন</h2><div class="rm" style="border-top:0"><label class="sw"><input type="checkbox" id="lite" data-lite${lite?' checked':''} aria-label="হালকা মোড"><span></span></label><div class="rt"><b>হালকা মোড</b><span class="mut">পুরোনো বা ধীর ফোনে কাচের ঝাপসা ভাব, চলমান আলো ও অ্যানিমেশন বন্ধ করে অ্যাপ দ্রুত চালায়।</span></div></div></section>`;
+ h+=`<section class="glass card pb${A(anim,2)}"><h2 class="cath">সতর্কতা</h2><p class="hint">আপনার পাঠানো কার্ডের যেসব দাবির ভিত্তি নেই, সেগুলোর তালিকা।</p><button class="btn ghost" data-tab="x">তালিকা দেখুন (${bn(X.length)}টি)</button></section>`;
+ h+=`<section class="glass card pb${A(anim,3)}"><h2 class="cath">অ্যাপ সম্পর্কে</h2><div class="ab">${LOGO}<div><b class="an">আমল সাথী</b><span class="mut">${APP?'ভার্সন '+bn(APP.name||'')+' • বিল্ড '+bn(APP.code):'ওয়েব ভার্সন'}</span></div></div>
+ <div class="kvr"><span>Developed by</span><b>LukMan</b></div>
+ <div class="kvr"><span>Contact number</span><b><a class="tel" href="tel:01771848594">01771848594</a></b></div>
+ <p class="mut" style="font-size:14px;margin:10px 0 0">প্রতিদিনের সহিহ দোয়া, তাসবিহ ও নামাজের সময় ধরে রিমাইন্ডার। প্রতিটি দোয়ার সূত্র ও মান যাচাই করে দেওয়া হয়েছে।</p></section>`;
+ return h+foot()}
+function vX(anim){return `<p style="margin:0 0 10px"><button class="btn ghost" data-tab="${prevTab}">← ফিরে যান</button></p><h2>যেসব দাবির ভিত্তি নেই</h2><p class="hint">আপনার পাঠানো কার্ডের যেসব ফজিলত বা নিয়ম কুরআন-হাদিসে প্রমাণিত নয়, সেগুলো এখানে। এগুলো অ্যাপের দৈনিক আমলে রাখা হয়নি।</p>`+X.map(([c,v,go],i)=>`<article class="glass xc${A(anim,i)}"><p class="cl">কার্ডের দাবি</p><h3>${esc(c)}</h3><p>${esc(v)}</p>${go?`<button class="btn ghost" data-open="${go}">সঠিক দোয়া দেখুন</button>`:''}</article>`).join('')+foot()}
 function foot(){return `<p class="foot">নামাজের সময় করাচি পদ্ধতি (ফজর-এশা ১৮°) ও হানাফি আসর অনুযায়ী হিসাব করা, আনুমানিক; স্থানীয় মসজিদের সময় মেনে চলুন। দোয়ার সূত্র ও মান হাদিস-গবেষকদের প্রকাশিত মূল্যায়ন থেকে নেওয়া; মতভেদপূর্ণ বিষয়ে নির্ভরযোগ্য আলেমের পরামর্শ নিন। ${NAT?'অগ্রগতি এই ফোনে সংরক্ষিত থাকে; অ্যাপ আনইনস্টল করলে মুছে যাবে।':'অগ্রগতি শুধু এই ফোনের ব্রাউজারে সংরক্ষিত থাকে।'}</p>`}
 
-const V={today:vToday,lib:vLib,tas:vTas,rem:vRem,x:vX};
+const V={today:vToday,lib:vLib,tas:vTas,rem:vRem,set:vSet,x:vX};
+let prevTab='set';
 function moveBlob(stretch){const b=$('#tabs [aria-selected=true]'),bl=$('#blob');if(!b)return;bl.style.width=b.offsetWidth+'px';bl.style.transform=`translateX(${b.offsetLeft}px)`;if(stretch&&fxOn()){bl.classList.remove('st');void bl.offsetWidth;bl.classList.add('st')}}
-function render(anim){const v=$('#view');v.innerHTML=V[tab](anim);if(anim){v.classList.remove('swap');void v.offsetWidth;v.classList.add('swap')}document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));moveBlob(anim);head()}
+function render(anim){const v=$('#view');v.innerHTML=V[tab](anim);if(anim){v.classList.remove('swap');void v.offsetWidth;v.classList.add('swap')}const dt=tab==='x'?prevTab:tab;document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===dt));moveBlob(anim);dockBadge();head()}
 window.addEventListener('resize',()=>moveBlob(false));
 
 /* sheet */
@@ -466,7 +559,7 @@ function closeSheet(){const sh=$('#sheet');if(sh.hidden)return;if(NAT)try{NAT.se
 let AC=null;function unlock(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
 function beep(n){if(!AC)return;try{for(let i=0;i<(n||2);i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.22;o.frequency.value=i%2?880:660;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.21)}}catch(e){}}
 const vib=p=>{try{if(NAT){NAT.vib(String([].concat(p)));return}navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-let tT;function toast(msg,act){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button data-goto="${act}">খুলুন</button>`:''}`;t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},act?15000:2600)}
+let tT;function toast(msg,act){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?(act.indexOf('tab:')===0?`<button data-tab="${act.slice(4)}">দেখুন</button>`:`<button data-goto="${act}">খুলুন</button>`):''}`;t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},act?15000:2600)}
 const FXC=['#ffd27a','#5fe0d3','#ffffff','#7ea2ff','#ff9db0'];
 function burst(el,n,spread){if(!fxOn()||!el||!el.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,fx=$('#fx');
  for(let i=0;i<n;i++){const p=document.createElement('i'),sz=4+Math.random()*7,star=i%3===0,ang=Math.random()*Math.PI*2,dist=(spread||120)*(.45+Math.random()*.75);
@@ -518,7 +611,10 @@ document.addEventListener('click',e=>{const t=e.target;let el;
  if(el=t.closest('[data-close]')){closeSheet();return}
  if(el=t.closest('[data-goto]')){gotoSlot(el.dataset.goto);return}
  if(el=t.closest('[data-open]')){openSheet(el.dataset.open,el.dataset.slot);return}
- if(el=t.closest('[data-tab]')){if(el.dataset.tab===tab&&el.closest('#tabs')){window.scrollTo({top:0,behavior:fxOn()?'smooth':'auto'});return}tab=el.dataset.tab;render(true);window.scrollTo(0,0);return}
+ if(el=t.closest('[data-tab]')){$('#toast').hidden=true;if(el.dataset.tab===tab&&el.closest('#tabs')){window.scrollTo({top:0,behavior:fxOn()?'smooth':'auto'});return}if(el.dataset.tab==='x'&&tab!=='x')prevTab=tab;tab=el.dataset.tab;render(true);window.scrollTo(0,0);return}
+ if(t.closest('[data-chk]')){checkUpdates(true);return}
+ if(t.closest('[data-dl]')){if(NAT&&upd.rel&&upd.rel.url){dl={state:'progress',p:0,msg:'',code:0};render(false);try{NAT.downloadUpdate(upd.rel.url)}catch(e){amalDl({state:'fail',msg:String(e)})}}return}
+ if(el=t.closest('[data-ext]')){try{NAT&&NAT.openUrl(el.dataset.ext)}catch(e){}return}
  if(el=t.closest('[data-chip]')){tasSel=el.dataset.chip;render(false);const tc=$('.tasc');tc&&tc.classList.add('rise');return}
  if(t.closest('[data-notif]')){try{Notification.requestPermission().then(()=>render(false)).catch(()=>{})}catch(e){}return}
  if(t.closest('[data-test]')){if(NAT){try{NAT.test()}catch(e){}toast('পরীক্ষার নোটিফিকেশন পাঠানো হয়েছে')}else{unlock();setTimeout(()=>fire('morning'),300)}return}
@@ -537,9 +633,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 
 window.amalGoto=gotoSlot;
 window.amalCloseSheet=closeSheet;
-window.amalResume=()=>{tick();if(tab==='rem')render(false)};
+window.amalResume=()=>{tick();if(tab==='rem'||tab==='set')render(false);if(NAT&&Date.now()-(upd.checked||0)>3*36e5)checkUpdates(false)};
 $('#city').innerHTML=Object.entries(CITY).map(([k,v])=>`<option value="${k}"${k===set.city?' selected':''}>${v[0]}</option>`).join('');
 calc();render(true);syncNat();setInterval(tick,20000);
+if(NAT)setTimeout(()=>checkUpdates(false),1500);
 }
 </script>
 </body>
