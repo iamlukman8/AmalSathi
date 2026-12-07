@@ -1,0 +1,75 @@
+# Builds the Amal Sathi app on GitHub's servers every time code is pushed.
+# The finished APK appears on the repository's "Releases" page (easy to download on a phone)
+# and as a downloadable artifact on the "Actions" tab.
+name: Build APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:   # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write      # needed to publish the APK as a Release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle (with caching)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the APK
+        shell: bash
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
+
+      - name: Collect the APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/AmalSathi.apk
+          ls -la dist
+
+      - name: Upload the APK (Actions tab)
+        uses: actions/upload-artifact@v4
+        with:
+          name: AmalSathi-apk
+          path: dist/*.apk
+
+      - name: Publish a Release with the APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: আমল সাথী (build ${{ github.run_number }})
+          make_latest: true
+          files: dist/*.apk
+          body: |
+            নিচের **AmalSathi.apk** ডাউনলোড করে ফোনে খুলুন।
+            "অজানা উৎসের অ্যাপ ইনস্টল" (Install unknown apps) অনুমতি চাইলে দিন।
+            আগের কোনো বিল্ড ইনস্টল থাকলে আর নতুনটা ইনস্টল না হলে, আগে পুরোনোটা আনইনস্টল করুন।
+
+      # Keeps the build result on the "ci-status" branch so it can be read without opening Actions.
+      - name: Save build status
+        if: always()
+        shell: bash
+        run: |
+          cp build.log /tmp/build.log 2>/dev/null || echo "no build log" > /tmp/build.log
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan ci-status
+          git rm -rq --cached .
+          cp /tmp/build.log build.log
+          (grep -nE "^e: |error:|FAILED|What went wrong|Exception" -A4 build.log | head -200 > errors.txt) || true
+          echo "${{ job.status }} | run ${{ github.run_number }} | commit ${{ github.sha }}" > status.txt
+          git add -f build.log errors.txt status.txt
+          git commit -qm "Build status, run ${{ github.run_number }}"
+          git push -qf origin HEAD:ci-status

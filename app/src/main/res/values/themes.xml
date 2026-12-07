@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.Amal" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/cobalt</item>
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:colorPrimary">@color/cobalt</item>
+        <item name="android:colorPrimaryDark">@color/cobalt</item>
+        <item name="android:colorAccent">@color/teal</item>
+    </style>
+</resources>
