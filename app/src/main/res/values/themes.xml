@@ -1,9 +1,11 @@
 <resources>
-    <style name="Theme.Amal" parent="android:Theme.Material.Light.NoActionBar">
-        <item name="android:statusBarColor">@color/cobalt</item>
-        <item name="android:windowBackground">@android:color/white</item>
+    <!-- Dark night theme to match the liquid-glass page; no white flash on start. -->
+    <style name="Theme.Amal" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="android:windowBackground">@color/night</item>
         <item name="android:colorPrimary">@color/cobalt</item>
-        <item name="android:colorPrimaryDark">@color/cobalt</item>
+        <item name="android:colorPrimaryDark">@color/night</item>
         <item name="android:colorAccent">@color/teal</item>
     </style>
 </resources>

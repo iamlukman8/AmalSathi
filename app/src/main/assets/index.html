@@ -2,165 +2,235 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1030">
 <title>আমল সাথী</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday devotional habit: calm, warm, exact
-   IDEA a pocket amal diary with Iznik-tile colours and a tasbih for every dhikr
-   PICTURE today's sky strip from midnight to midnight, prayer marks, a now-pin, and a progress ring
-   COLOUR white ground, cobalt tile field, turquoise for done, tile red for warnings, gold for weak
+/* VOICE everyday devotion, night-calm and luminous
+   IDEA a pane of tinted mosque glass over a night sky: everything floats on liquid glass
+   PICTURE today's sky strip in a glass window, a 3D tasbih of amber pearls around a glass orb
+   COLOUR fixed night palette: deep indigo ground, cobalt + teal + amber aurora, amber and teal for done, coral for warnings
    TYPE Hind Siliguri for Bengali, Amiri for Arabic
-   LAYOUT cobalt header with sky + prayer times; sticky tabs; one 760px column; a sheet per dua */
-:root{color-scheme:light;--bg:#fff;--ink:#14213a;--mut:#5a6478;--line:#e2e6ee;--card:#f4f6fb;--co:#1b3f8f;--co2:#2552b5;--tq:#0f8a80;--tqs:#def3f0;--rd:#c0392b;--rds:#fbeae7;--gd:#8a5a00;--gds:#fff3d9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1120;--ink:#e6ecf8;--mut:#98a3bb;--line:#232d45;--card:#131b2f;--co:#152a5e;--co2:#86a8ff;--tq:#46c9bd;--tqs:#12312f;--rd:#ff8b7b;--rds:#3b1d1a;--gd:#f0c060;--gds:#3a2c0f}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0b1120;--ink:#e6ecf8;--mut:#98a3bb;--line:#232d45;--card:#131b2f;--co:#152a5e;--co2:#86a8ff;--tq:#46c9bd;--tqs:#12312f;--rd:#ff8b7b;--rds:#3b1d1a;--gd:#f0c060;--gds:#3a2c0f}
+   LAYOUT header with ring + sky window; glass cards per time of day; floating glass dock at the bottom; a glass sheet per dua */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{color-scheme:dark;--bg:#060a1c;--ink:#f3f6ff;--mut:rgba(226,233,255,.72);--line:rgba(255,255,255,.10);--tq:#5fe0d3;--gd:#ffd27a;--rd:#ff8f80;--bl:#7ea2ff;--gx:0;--gy:0}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;min-height:100vh}
 button,select,input{font:inherit;color:inherit;touch-action:manipulation}
 .ar{font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;direction:rtl;text-align:right}
 .mut{color:var(--mut)}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.glass{position:relative;isolation:isolate;border-radius:26px;background:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.045) 52%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);box-shadow:0 22px 44px -22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.30),inset 0 -1px 0 rgba(255,255,255,.06)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(85% 60% at calc(18% + var(--gx)*26%) calc(-6% + var(--gy)*18%),rgba(255,255,255,.22),transparent 58%)}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.08) 34%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.34));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+html.lite .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(155deg,#1e2a5c,#121a3c)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.lite *,html.lite *::before,html.lite *::after{animation:none!important}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="pearl" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#fffbe9"/><stop offset=".33" stop-color="#ffd27a"/><stop offset="1" stop-color="#a5620d"/></radialGradient>
+<radialGradient id="glassbead" cx="34%" cy="30%" r="72%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".38" stop-color="#9fb4ff" stop-opacity=".22"/><stop offset="1" stop-color="#0b1440" stop-opacity=".6"/></radialGradient>
+<linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe0d3"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+</defs></svg>
 
 <style>
-.top{background:var(--co);color:#fff;padding:20px max(16px,4vw) 26px;position:relative}
-.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M10 0l3 5-3 5-3-5z' fill='%23ffffff' fill-opacity='.22'/%3E%3C/svg%3E") repeat-x}
-.wrap{max-width:760px;margin:0 auto}
-.hrow{display:flex;justify-content:space-between;align-items:center;gap:16px}
-h1{font-size:clamp(30px,7vw,42px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
-.date{margin:6px 0 0;font-size:15px;opacity:.9}
-.ring{width:88px;height:88px;flex:none;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:21px;line-height:1;padding-bottom:12px}
-.ring small{position:absolute;left:0;right:0;bottom:21px;text-align:center;font-size:13px;opacity:.85}
-.sky{position:relative;height:76px;margin:16px 0 10px;border-radius:14px;overflow:hidden;background:#0e1a3d}
+.aurora{position:fixed;inset:-10vmax;z-index:-2;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#17265f 0%,#0b1436 46%,#060a1c 100%);transform:translate3d(calc(var(--gx)*-14px),calc(var(--gy)*-10px),0)}
+.aurora i{position:absolute;border-radius:50%;will-change:transform;animation:drift 40s ease-in-out infinite alternate}
+.aurora .b1{width:72vmax;height:72vmax;left:-14vmax;top:-22vmax;background:radial-gradient(circle,rgba(46,92,255,.62),transparent 64%)}
+.aurora .b2{width:62vmax;height:62vmax;right:-16vmax;top:16vh;background:radial-gradient(circle,rgba(16,181,166,.48),transparent 64%);animation-duration:48s;animation-delay:-14s}
+.aurora .b3{width:58vmax;height:58vmax;left:-6vmax;bottom:-20vmax;background:radial-gradient(circle,rgba(242,184,75,.26),transparent 64%);animation-duration:54s;animation-delay:-6s}
+.aurora .b4{width:44vmax;height:44vmax;right:4vmax;bottom:-6vmax;background:radial-gradient(circle,rgba(214,80,110,.22),transparent 64%);animation-duration:44s;animation-delay:-22s}
+.aurora .pat{position:absolute;inset:0;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 10l5.5 12.3L50 16.8l-5.5 12.4L57 34.7l-12.5 5.5L50 52.5l-12.5-5.5L32 59.3l-5.5-12.3L14 52.5l5.5-12.3L7 34.7l12.5-5.5L14 16.8l12.5 5.5z' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E")}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vmax,4vmax,0) scale(1.12)}100%{transform:translate3d(-4vmax,7vmax,0) scale(.94)}}
+html.calm .aurora i{animation-play-state:paused}
+html.lite .aurora{transform:none}
+.top{padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:6px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.hi{margin:0;font-size:14px;color:var(--tq);font-weight:600}
+h1{font-size:clamp(34px,8.6vw,50px);line-height:1.05;margin:2px 0 0;font-weight:700;letter-spacing:-.01em;background:linear-gradient(180deg,#fff 30%,#c9d8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 22px rgba(95,140,255,.35))}
+.date{margin:6px 0 0;font-size:14px;color:var(--mut)}
+.ring{width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center}
+.ring svg{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);transform:rotate(-90deg);overflow:visible}
+.ring .arc{transition:stroke-dasharray 1s cubic-bezier(.3,1.2,.4,1);filter:drop-shadow(0 0 6px rgba(255,210,122,.55))}
+.ring b{font-size:24px;line-height:1;margin-top:-10px}
+.ring small{position:absolute;bottom:23px;font-size:13px;color:var(--mut)}
+.skyw{margin:16px 0 0;padding:10px}
+.sky{position:relative;height:84px;border-radius:18px;overflow:hidden;background:#0e1a3d}
 .sky svg{position:absolute;inset:0;width:100%;height:100%}
-.sky text{font:600 13px 'Hind Siliguri',sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(14,26,61,.55);stroke-width:4px}
-.pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.pt div{background:rgba(255,255,255,.1);border-radius:10px;padding:6px 8px;line-height:1.25}
-.pt div.on{background:#fff;color:#1b3f8f}
-.pt span{display:block;font-size:13px;opacity:.9}
+.sky text{font:600 13px 'Hind Siliguri',sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(10,18,50,.6);stroke-width:4px}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
+.pt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.pt div{background:rgba(255,255,255,.07);border-radius:14px;padding:6px 8px;line-height:1.25;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.pt div.on{background:linear-gradient(140deg,#ffe2a1,#ffc46a);color:#2a1700;box-shadow:0 8px 22px -8px rgba(255,196,106,.8),inset 0 1px 0 rgba(255,255,255,.7)}
+.pt span{display:block;font-size:13px;opacity:.85}
 .pt b{font-size:16px;white-space:nowrap}
-.city{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;flex-wrap:wrap}
-.city select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:6px 10px;min-height:40px;font-size:16px}
-.city select option{color:#14213a}
-@media(max-width:520px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.city{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;flex-wrap:wrap;color:var(--mut)}
+.fld{background:rgba(255,255,255,.08);color:var(--ink);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:8px 12px;min-height:44px;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.fld option{color:#14213a;background:#fff}
+@media(max-width:540px){.pt{grid-template-columns:repeat(3,minmax(0,1fr))}.ring{width:92px;height:92px}.ring small{bottom:19px}}
 </style>
-<header class="top">
- <div class="wrap">
-  <div class="hrow">
-   <div><h1>আমল সাথী</h1><p class="date" id="date"></p></div>
-   <div class="ring" id="ring" aria-label="আজকের অগ্রগতি"></div>
-  </div>
-  <div class="sky" id="skyb"><svg id="sky" aria-hidden="true"></svg></div>
-  <div class="pt" id="pt"></div>
-  <label class="city" for="city">নামাজের সময়ের শহর <select id="city"></select> <span style="opacity:.8">সময় আনুমানিক; মসজিদের সময় মেনে চলুন</span></label>
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><div class="pat"></div></div>
+<header class="top wrap">
+ <div class="hrow">
+  <div><p class="hi">আসসালামু আলাইকুম</p><h1>আমল সাথী</h1><p class="date" id="date"></p></div>
+  <div class="ring glass" id="ring" aria-label="আজকের অগ্রগতি"></div>
  </div>
+ <div class="glass skyw"><div class="sky"><svg id="sky" aria-hidden="true"></svg></div><div class="pt" id="pt"></div></div>
+ <label class="city" for="city">নামাজের সময়ের শহর <select id="city" class="fld"></select> <span>সময় আনুমানিক; মসজিদের সময় মেনে চলুন</span></label>
 </header>
 
 <style>
-.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.tabs .in{max-width:760px;margin:0 auto;display:flex;overflow-x:auto;padding:0 max(8px,3vw);scrollbar-width:none}
-.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:48px;font-size:16px;color:var(--mut);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--co2);border-bottom-color:var(--co2);font-weight:700}
-main{max-width:760px;margin:0 auto;padding:18px max(16px,4vw) 110px}
+main{padding-top:14px;padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+main.swap{animation:swap .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+.rise{animation:rise .7s cubic-bezier(.2,.9,.25,1) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
 h2{font-size:22px;line-height:1.2;margin:0}
-.slot{margin:26px 0 0}
+.card{padding:16px 16px 8px;margin:16px 0 0}
 .sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.sh .win{font-size:15px;color:var(--co2);font-weight:600;white-space:nowrap}
-.sh .sp{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
-.hint{margin:4px 0 6px;font-size:14px;color:var(--mut)}
+.chip-t{font-size:14px;font-weight:600;white-space:nowrap;padding:2px 10px;border-radius:999px;background:rgba(126,162,255,.16);color:#cfdcff}
+.sp{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin:10px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--tq),var(--gd));box-shadow:0 0 12px rgba(95,224,211,.6);transition:width .8s cubic-bezier(.3,1.2,.4,1)}
+.hint{margin:6px 0 4px;font-size:14px;color:var(--mut)}
 .list{list-style:none;margin:0;padding:0}
-.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.row:last-child{border-bottom:0}
+.row{display:flex;gap:14px;align-items:center;padding:12px 2px;border-top:1px solid var(--line);cursor:pointer;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.row:active{transform:scale(.985)}
 .rt{flex:1;display:flex;flex-direction:column}
 .rt b{font-size:17px;line-height:1.3;font-weight:600}
-.ars{font-size:19px;line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.ars{font-size:19px;line-height:1.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(232,238,255,.6)}
 .meta{font-size:13px;color:var(--mut)}
-.g{font-style:normal;font-weight:600;border-radius:6px;padding:0 6px;white-space:nowrap}
-.g.ok{background:var(--tqs);color:var(--tq)}.g.wk{background:var(--gds);color:var(--gd)}.g.gn{background:var(--card);color:var(--mut)}
-.inc{flex:none;width:62px;height:62px;border-radius:50%;border:0;padding:4px;cursor:pointer;background:conic-gradient(var(--tq) calc(var(--p)*1%),var(--line) 0)}
-.inc span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);font-size:15px;font-weight:700;white-space:nowrap}
-.inc.done span{background:var(--tq);color:var(--bg);font-size:22px}
-.inc:focus-visible,.tabs button:focus-visible,.bd:focus-visible,.row:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.g{font-style:normal;font-weight:600;border-radius:999px;padding:0 8px;white-space:nowrap}
+.g.ok{background:rgba(95,224,211,.16);color:var(--tq)}.g.wk{background:rgba(255,210,122,.16);color:var(--gd)}.g.gn{background:rgba(255,255,255,.1);color:#dfe6ff}
+.inc{flex:none;width:60px;height:60px;border-radius:50%;border:0;padding:4px;cursor:pointer;background:conic-gradient(var(--tq) 0%,var(--gd) calc(var(--p)*1%),rgba(255,255,255,.12) calc(var(--p)*1%));transition:--p .7s cubic-bezier(.3,1.3,.5,1),transform .2s cubic-bezier(.3,1.6,.5,1);box-shadow:0 10px 22px -10px rgba(95,224,211,.7)}
+.inc:active{transform:scale(.9)}
+.inc span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-weight:700;font-size:14px;white-space:nowrap;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.38),rgba(255,255,255,.07) 42%,rgba(10,16,44,.92) 100%);box-shadow:inset 0 -6px 12px rgba(0,0,0,.4),inset 0 2px 4px rgba(255,255,255,.28)}
+.inc.done span{background:radial-gradient(circle at 34% 28%,#fff8dd,#ffd27a 36%,#c4831c 100%);color:#2a1700;font-size:22px}
+.inc.pop span{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{0%{transform:scale(.72)}100%{transform:scale(1)}}
+.inc:focus-visible,.dock button:focus-visible,.orb:focus-visible,.row:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--tq);outline-offset:3px}
 .chev{font-size:26px;color:var(--mut)}
-.nowc{display:flex;gap:14px;align-items:center;background:var(--tqs);border-radius:16px;padding:14px 16px}
-.nowc div{flex:1;display:flex;flex-direction:column;line-height:1.35}
-.nowc b{font-size:20px}
-.btn{background:var(--co2);color:var(--bg);border:0;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--co2);border:1px solid var(--line)}
-.foot{margin-top:36px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
-.srch{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:4px 0 6px}
-.cath{margin:24px 0 2px;font-size:19px}
+.nowc{display:flex;gap:14px;align-items:center;padding:18px;overflow:hidden}
+.nowc .tx{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.nowc b{font-size:24px;line-height:1.2}
+.moon{width:58px;height:58px;flex:none;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+.btn{position:relative;overflow:hidden;border:0;border-radius:999px;padding:10px 18px;min-height:46px;font-weight:700;cursor:pointer;white-space:nowrap;color:#06102a;background:linear-gradient(135deg,#7ff0e2,#5fe0d3 40%,#7ea2ff);box-shadow:0 12px 26px -10px rgba(95,224,211,.75),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 8px rgba(0,0,0,.18);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn:active{transform:scale(.94)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg)}
+.btn.shine::after{animation:shine 3.6s ease-in-out 1s 3}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.ghost::after{display:none}
+.card.pb{padding-bottom:16px}
+.foot{margin-top:30px;font-size:13px;color:var(--mut);padding:0 4px}
+.srch{width:100%;margin:4px 0 2px}
+.cath{margin:0 0 4px;font-size:19px}
 </style>
-<nav class="tabs" aria-label="অংশ"><div class="in" id="tabs" role="tablist">
- <button role="tab" data-tab="today" aria-selected="true">আজকের আমল</button>
- <button role="tab" data-tab="lib" aria-selected="false">সব দোয়া</button>
- <button role="tab" data-tab="tas" aria-selected="false">তাসবিহ</button>
- <button role="tab" data-tab="rem" aria-selected="false">রিমাইন্ডার</button>
- <button role="tab" data-tab="x" aria-selected="false">সতর্কতা</button>
-</div></nav>
-<main id="view"></main>
+<main id="view" class="wrap"></main>
+
+<style>
+.dock{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:15;display:flex;padding:6px;border-radius:999px;width:min(540px,calc(100% - 20px));background:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.06) 55%,rgba(255,255,255,.10))}
+.dock button{flex:1;position:relative;z-index:1;background:none;border:0;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;min-height:56px;font-size:13px;line-height:1.2;border-radius:999px;cursor:pointer;transition:color .3s}
+.dock button svg{width:23px;height:23px;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.dock button[aria-selected=true]{color:#fff}
+.dock button[aria-selected=true] svg{transform:translateY(-2px) scale(1.12)}
+.dock .blob{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:999px;z-index:0;background:linear-gradient(160deg,rgba(255,255,255,.30),rgba(255,255,255,.08));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 6px rgba(0,0,0,.2),0 8px 20px -8px rgba(95,224,211,.7);transition:transform .6s cubic-bezier(.3,1.35,.45,1),width .6s cubic-bezier(.3,1.35,.45,1)}
+.dock .blob.st{animation:goo .6s ease}
+@keyframes goo{40%{border-radius:40% 60% 55% 45%/60% 40% 60% 40%}}
+html.lite .dock{background:#18224d}
+</style>
+<nav class="dock glass" id="tabs" role="tablist" aria-label="অংশ">
+ <span class="blob" id="blob" aria-hidden="true"></span>
+ <button role="tab" data-tab="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z"/><path d="M17 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>আজ</button>
+ <button role="tab" data-tab="lib" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3-1.6 6-1.6 9.5.8v13.5c-3.5-2.4-6.5-2.4-9.5-.8zM21.5 5.5c-3-1.6-6-1.6-9.5.8v13.5c3.5-2.4 6.5-2.4 9.5-.8z"/></svg>দোয়া</button>
+ <button role="tab" data-tab="tas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.5" stroke-width="3.2" stroke-dasharray="0.1 3.3"/><path d="M12 16.8v3.4M10 21.5h4"/></svg>তাসবিহ</button>
+ <button role="tab" data-tab="rem" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5v-5a6 6 0 1 1 12 0v5l1.8 1.8H4.2zM10 21h4"/></svg>রিমাইন্ডার</button>
+ <button role="tab" data-tab="x" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16.2v.3"/></svg>সতর্কতা</button>
+</nav>
 
 <style>
 .sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.scrim{position:absolute;inset:0;background:rgba(8,14,30,.55)}
-.panel{position:relative;background:var(--bg);width:100%;max-width:720px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(28px + env(safe-area-inset-bottom,0px))}
-@media(min-width:760px){.sheet{align-items:center}.panel{border-radius:20px;max-height:88%}}
-.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;line-height:1;cursor:pointer}
-.panel h3{font-size:clamp(22px,5vw,28px);line-height:1.2;margin:8px 0 6px;padding-right:50px}
-.arbox{font-size:clamp(25px,6vw,31px);line-height:2.15;background:var(--card);border-radius:14px;padding:12px 16px;margin:14px 0}
+.scrim{position:absolute;inset:0;background:rgba(3,6,18,.6);animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.panel{width:100%;max-width:740px;box-shadow:0 -20px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12);max-height:92%;overflow:auto;border-radius:30px 30px 0 0;padding:16px 18px calc(30px + env(safe-area-inset-bottom,0px));background:linear-gradient(165deg,rgba(40,56,120,.72),rgba(12,18,46,.88));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);animation:up .55s cubic-bezier(.2,1.15,.3,1)}
+.panel::before,.panel::after{display:none}
+.sheet.out .panel{animation:down .28s cubic-bezier(.5,0,.8,.4) forwards}.sheet.out .scrim{animation:fade .28s ease reverse forwards}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes down{to{transform:translateY(105%)}}
+@media(min-width:780px){.sheet{align-items:center}.panel{border-radius:30px;max-height:88%}}
+.grab{width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.3);margin:0 auto 10px}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:0;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.panel h3{font-size:clamp(22px,5.4vw,28px);line-height:1.2;margin:8px 0 6px;padding-right:52px}
+.arbox{font-size:clamp(25px,6.2vw,32px);line-height:2.15;border-radius:20px;padding:14px 18px;margin:14px 0;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.08);text-shadow:0 2px 14px rgba(126,162,255,.35)}
 .kv{margin:0}
-.kv dt{font-size:13px;font-weight:700;color:var(--co2);margin-top:12px}
+.kv dt{font-size:13px;font-weight:700;color:var(--tq);margin-top:12px}
 .kv dd{margin:2px 0 0;font-size:16px}
 .kv dd.bnp{font-size:18px;font-weight:500}
-.fix{background:var(--rds);border-radius:12px;padding:10px 14px;margin:16px 0 0;font-size:15px}
+.fix{border-radius:18px;padding:12px 14px;margin:16px 0 0;font-size:15px;background:rgba(255,143,128,.12);box-shadow:inset 0 0 0 1px rgba(255,143,128,.28)}
 .fix b{color:var(--rd)}
 .fix p{margin:2px 0 0}
-.ctr{margin:20px 0 0;display:flex;flex-direction:column;align-items:center;gap:12px}
-.bd{position:relative;width:min(240px,70vw);height:min(240px,70vw);border-radius:50%;border:0;background:var(--card);cursor:pointer;padding:0}
-.bd:active{transform:scale(.97)}
-.bd svg{position:absolute;inset:0;width:100%;height:100%}
-.bd .cn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
-.bd .cn b{font-size:52px;font-weight:700;color:var(--tq)}
-.bd .cn span{font-size:14px;color:var(--mut)}
-.bd .cn i{font-style:normal;font-size:13px;color:var(--mut);margin-top:6px}
-.cbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
-.cbar button{min-width:48px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0 12px}
-.tg{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.cx{margin:0;font-size:13px;color:var(--mut);text-align:center}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;max-width:min(92vw,520px);display:flex;gap:12px;align-items:center;font-weight:500}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;border-radius:999px;padding:10px 12px 10px 18px;max-width:min(92vw,520px);display:flex;gap:12px;align-items:center;font-weight:500;animation:tin .5s cubic-bezier(.2,1.3,.3,1)}
 .toast[hidden]{display:none}
-.toast button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:10px;min-height:40px;padding:0 12px;cursor:pointer}
+@keyframes tin{from{opacity:0;transform:translate(-50%,24px) scale(.9)}}
+.toast button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#fx i{position:absolute;display:block;will-change:transform,opacity}
 </style>
-<div class="sheet" id="sheet" hidden><div class="scrim" data-close></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="stt"><button class="x" data-close aria-label="বন্ধ করুন">×</button><div id="sbody"></div></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="sheet" id="sheet" hidden><div class="scrim" data-close></div><div class="panel glass" role="dialog" aria-modal="true" aria-labelledby="stt"><div class="grab"></div><button class="x" data-close aria-label="বন্ধ করুন">×</button><div id="sbody"></div></div></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite" hidden></div>
+<div id="fx" aria-hidden="true"></div>
 
 <style>
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
-.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
-.chip[aria-pressed=true]{background:var(--co2);border-color:var(--co2);color:var(--bg)}
-.tasc{text-align:center}
-.tasc .ar{text-align:center;font-size:26px;line-height:2}
-.box{background:var(--card);border-radius:14px;padding:14px 16px;margin:14px 0}
-.box.warn{background:var(--gds)}
-.rm{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ctr{margin:22px 0 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tas3d{position:relative;width:min(290px,80vw);height:min(290px,80vw)}
+.tas3d .beads{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5));overflow:visible}
+.pp{transform-box:fill-box;transform-origin:center;animation:pp .6s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pp{0%{transform:scale(1.9)}100%{transform:scale(1)}}
+.orb{position:absolute;inset:21%;border-radius:50%;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.6),rgba(255,255,255,.14) 28%,rgba(46,92,200,.55) 60%,rgba(8,14,44,.95) 100%);box-shadow:0 26px 44px -16px rgba(0,0,0,.8),inset 0 -12px 26px rgba(0,0,0,.5),inset 0 5px 12px rgba(255,255,255,.4),0 0 0 1px rgba(255,255,255,.2),0 0 40px -6px rgba(95,224,211,.45);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.orb:active{transform:scale(.93) translateY(3px)}
+.orb .num{font-size:clamp(46px,15vw,62px);font-weight:700;line-height:1;background:linear-gradient(180deg,#fff,#ffe1a0);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.orb .num.roll{animation:roll .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes roll{from{transform:perspective(300px) rotateX(85deg) translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+.orb .lb{font-size:14px;color:#dbe4ff}
+.orb .hn{font-size:13px;color:rgba(230,236,255,.75);margin-top:6px}
+.orb.full{box-shadow:0 26px 44px -16px rgba(0,0,0,.8),inset 0 -12px 26px rgba(0,0,0,.45),inset 0 5px 12px rgba(255,255,255,.45),0 0 0 1px rgba(255,210,122,.5),0 0 54px -4px rgba(255,210,122,.65)}
+.rip{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);opacity:0;pointer-events:none}
+.rip.go{animation:rip .7s cubic-bezier(.2,.8,.3,1)}
+@keyframes rip{from{transform:scale(1);opacity:.9}to{transform:scale(16);opacity:0}}
+.cbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.cbar button{min-width:48px;min-height:44px;border-radius:999px;border:0;color:var(--ink);background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.2);cursor:pointer;padding:0 14px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.cbar button:active{transform:scale(.92)}
+.tg{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cx{margin:0;font-size:13px;color:var(--mut);text-align:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.chip{flex:none;border:0;color:var(--ink);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;white-space:nowrap;transition:background .3s,transform .2s}
+.chip[aria-pressed=true]{color:#06102a;font-weight:700;background:linear-gradient(135deg,#ffe2a1,#ffc46a);box-shadow:0 10px 22px -10px rgba(255,196,106,.9),inset 0 1px 0 rgba(255,255,255,.7)}
+.tasc{text-align:center;padding:18px 16px 20px}
+.tasc .ar{text-align:center;font-size:27px;line-height:2}
+.box{border-radius:20px;padding:14px 16px;margin:14px 0;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.box.warn{background:rgba(255,210,122,.10);box-shadow:inset 0 0 0 1px rgba(255,210,122,.3)}
+.box.okb{background:rgba(95,224,211,.10);box-shadow:inset 0 0 0 1px rgba(95,224,211,.3)}
+.rm{display:flex;gap:12px;align-items:center;padding:14px 2px;border-top:1px solid var(--line);flex-wrap:wrap}
 .rm .rt{flex:1 1 180px}
-.rm select,.rm input[type=time]{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
-.sw{position:relative;width:52px;height:30px;flex:none}
-.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.sw span{position:absolute;inset:0;border-radius:99px;background:var(--line);pointer-events:none}
-.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
-.sw input:checked+span{background:var(--tq)}
-.sw input:checked+span::after{transform:translateX(22px)}
-.sw input:focus-visible+span{outline:3px solid var(--co2);outline-offset:2px}
-.xc{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.sw{position:relative;width:56px;height:32px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 2px 6px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.15);transition:background .35s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe6ff 45%,#9aa8d6);box-shadow:0 4px 8px rgba(0,0,0,.45);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.sw input:checked+span{background:linear-gradient(90deg,#3cc9bb,#5fe0d3);box-shadow:0 0 16px -2px rgba(95,224,211,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.sw input:checked+span::after{transform:translateX(24px)}
+.sw input:focus-visible+span{outline:3px solid var(--tq);outline-offset:2px}
+.xc{padding:16px;margin:14px 0 0}
+.xc::after{background:linear-gradient(140deg,rgba(255,143,128,.7),rgba(255,143,128,.08) 40%,rgba(255,255,255,.04) 60%,rgba(255,143,128,.4))}
 .xc .cl{margin:0;font-size:13px;font-weight:700;color:var(--rd)}
 .xc h3{margin:2px 0 6px;font-size:18px;line-height:1.35}
 .xc p{margin:0 0 8px}
@@ -176,12 +246,10 @@ const bn=s=>String(s).replace(/\d/g,d=>BN[d]);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const LS={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-
 const GR={s:['সহিহ','ok'],h:['হাসান','ok'],q:['কুরআন','ok'],w:['দুর্বল সনদ','wk'],g:['সাধারণ দোয়া','gn']};
 const SLOTS=[['wake','ঘুম থেকে উঠে'],['morning','সকালের আমল'],['salah','নামাজে ও নামাজের পর'],['evening','সন্ধ্যার আমল'],['sleep','ঘুমের আগে'],['daily','সারাদিনের জিকির']];
 const CATS=[['wake','ঘুম থেকে উঠে'],['mae','সকাল-সন্ধ্যার আমল'],['salah','নামাজে ও নামাজের পর'],['sleep','ঘুমের আগে'],['daily','সারাদিনের জিকির'],['durud','দরুদ'],['out','বাইরে ও মসজিদে'],['hard','বিপদ, দুশ্চিন্তা ও কষ্টে'],['protect','বদনজর ও রুকইয়া'],['accept','দোয়া কবুলের আশায়'],['need','বিশেষ প্রয়োজনে (কুরআনের দোয়া)']];
 
-/* every dua from the cards, checked: t title, ar Arabic, bn pronunciation, m meaning, w when, f virtue (proven), src source, g grade, nt what was corrected from the card, s routine slot:target, n default target, o optional, fx count fixed by hadith */
 const D=[
 {id:'wake',c:'wake',t:'ঘুম থেকে জেগে ওঠার দোয়া',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',bn:"আলহামদু লিল্লাহিল্লাজি আহইয়ানা বা'দা মা আমাতানা ওয়া ইলাইহিন নুশুর।",m:'সব প্রশংসা আল্লাহর, যিনি (ঘুমরূপ) মৃত্যুর পর আমাদের জীবিত করেছেন, আর তাঁর কাছেই ফিরে যেতে হবে।',w:'ঘুম থেকে জেগেই, ১ বার',src:'সহিহ বুখারি ৬৩১২',g:'s',s:{wake:1},fx:1},
 {id:'kursi',c:'salah',t:'আয়াতুল কুরসি',ar:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',bn:"আল্লাহু লা ইলাহা ইল্লা হুওয়াল হাইয়ুল কাইয়ুম। লা তা'খুযুহু সিনাতুঁও ওয়ালা নাউম। লাহু মা ফিস সামাওয়াতি ওয়ামা ফিল আরদ। মান যাল্লাযি ইয়াশফাউ ইনদাহু ইল্লা বিইযনিহ। ইয়া'লামু মা বাইনা আইদিহিম ওয়ামা খালফাহুম। ওয়ালা ইউহিতুনা বিশাইইম মিন ইলমিহি ইল্লা বিমা শা-আ। ওয়াসিআ কুরসিয়্যুহুস সামাওয়াতি ওয়াল আরদ। ওয়ালা ইয়াউদুহু হিফযুহুমা, ওয়া হুওয়াল আলিয়্যুল আজিম।",m:'আল্লাহ, তিনি ছাড়া কোনো ইলাহ নেই; তিনি চিরঞ্জীব, সবকিছুর ধারক। তন্দ্রা ও ঘুম তাঁকে স্পর্শ করে না। আসমান ও জমিনে যা আছে সবই তাঁর। তাঁর অনুমতি ছাড়া কে তাঁর কাছে সুপারিশ করবে? তাদের সামনে-পেছনে যা আছে তিনি জানেন; তিনি যতটুকু চান তার বাইরে তাঁর জ্ঞানের কিছুই কেউ আয়ত্ত করতে পারে না। তাঁর কুরসি আসমান ও জমিন পরিব্যাপ্ত; এ দুটির রক্ষণাবেক্ষণ তাঁকে ক্লান্ত করে না। তিনি সর্বোচ্চ, মহান।',w:'প্রতি ফরজ নামাজের সালামের পর ১ বার (দিনে ৫ বার), আর ঘুমের আগে ১ বার',f:'কুরআনের সবচেয়ে মর্যাদাপূর্ণ আয়াত। ঘুমের আগে পড়লে সকাল পর্যন্ত আল্লাহর পক্ষ থেকে একজন রক্ষক থাকে, শয়তান কাছে আসে না।',src:'সূরা বাকারা ২:২৫৫ • শ্রেষ্ঠ আয়াত: সহিহ মুসলিম ৮১০ • ঘুমের আগে: সহিহ বুখারি ২৩১১ • ফরজ নামাজের পর: নাসাঈ, সুনানুল কুবরা (সহিহ)',g:'q',nt:'কার্ডের বাংলা উচ্চারণে ছাপার ভুল ছিল, এখানে ঠিক করা হয়েছে। সম্ভব হলে আরবি দেখে কারির তিলাওয়াত শুনে শিখুন।',s:{salah:5,sleep:1},fx:1},
@@ -245,6 +313,7 @@ const X=[
 ['আল্লাহুম্মা আসকিন লাইলি — "ঘুম না এলে"','এই শব্দে হাদিস নেই। কাছাকাছি বর্ণিত দোয়াটি অ্যাপে আছে (সনদ দুর্বল)।','arq']
 ];
 
+
 const CITY={dhaka:['ঢাকা',23.8103,90.4125],ctg:['চট্টগ্রাম',22.3569,91.7832],sylhet:['সিলেট',24.8949,91.8687],rajshahi:['রাজশাহী',24.3745,88.6042],khulna:['খুলনা',22.8456,89.5403],barishal:['বরিশাল',22.701,90.3535],rangpur:['রংপুর',25.7439,89.2752],mymensingh:['ময়মনসিংহ',24.7471,90.4203],cumilla:['কুমিল্লা',23.4607,91.1809],cox:['কক্সবাজার',21.4272,92.0058]};
 const PN=[['fajr','ফজর'],['sunrise','সূর্যোদয়'],['dhuhr','যোহর'],['asr','আসর'],['maghrib','মাগরিব'],['isha','এশা']];
 
@@ -266,6 +335,7 @@ function prayer(dt,lat,lng,tz){
  return r;
 }
 
+
 /* state */
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 let set=Object.assign({city:'dhaka'},LS.get('amal:set')||{});
@@ -279,6 +349,11 @@ let tab='today',tasSel='daily:istighfar',PT={},lastFocus=null;
 const byId=Object.fromEntries(D.map(d=>[d.id,d]));
 const tz=-new Date().getTimezoneOffset()/60;
 const NAT=window.AmalNative||null;
+const RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lite=LS.get('amal:lite');if(lite==null)lite=false;
+const root=document.documentElement;
+function applyLite(){root.classList.toggle('lite',!!lite)}applyLite();
+const fxOn=()=>!lite&&!RM;
 function natSt(){try{return JSON.parse(NAT.status())}catch(e){return {notif:false,exact:false}}}
 function syncNat(){if(!NAT)return;try{const c=CITY[set.city]||CITY.dhaka;NAT.sync(JSON.stringify({lat:c[1],lng:c[2],rem}))}catch(e){}}
 
@@ -290,32 +365,37 @@ function calc(){const c=CITY[set.city]||CITY.dhaka;PT=prayer(new Date(),c[1],c[2
 const tgOf=(key,d,slot)=>tgt[key]!=null?tgt[key]:(slot&&d&&d.s&&d.s[slot]!=null?d.s[slot]:(d&&d.n)||33);
 const itemsOf=slot=>D.filter(d=>d.s&&d.s[slot]!=null);
 function progress(){let tot=0,done=0;for(const [s] of SLOTS)for(const d of itemsOf(s)){if(d.o)continue;const k=s+':'+d.id,t=tgOf(k,d,s);tot++;done+=Math.min((cnt[k]||0)/t,1)}return tot?done/tot:0}
-function slotStat(s){const it=itemsOf(s).filter(d=>!d.o);let n=0;for(const d of it){const k=s+':'+d.id;if((cnt[k]||0)>=tgOf(k,d,s))n++}return [n,it.length]}
+function slotStat(s){const it=itemsOf(s).filter(d=>!d.o);let n=0,f=0;for(const d of it){const k=s+':'+d.id,t=tgOf(k,d,s);if((cnt[k]||0)>=t)n++;f+=Math.min((cnt[k]||0)/t,1)}return [n,it.length,it.length?f/it.length:0]}
 function curSlot(){const h=nowH();if(h>=PT.fajr&&h<PT.dhuhr)return 'morning';if(h>=PT.dhuhr&&h<PT.asr)return 'daily';if(h>=PT.asr&&h<PT.isha+.5)return 'evening';return 'sleep'}
-function win(s){return {wake:['ঘুম থেকে জেগেই','দিনের প্রথম আমল'],morning:[fmt(PT.fajr)+' – '+fmt(PT.sunrise),'ফজরের পর থেকে; সূর্যোদয়ের আগে উত্তম, না পারলে সকালের মধ্যে পড়ে নিন'],salah:['পাঁচ ওয়াক্তে','আয়াতুল কুরসি প্রতি ফরজ নামাজের সালামের পর ১ বার — দিনে মোট ৫ বার'],evening:[fmt(PT.asr)+' – '+fmt(PT.maghrib),'আসরের পর থেকে মাগরিব পর্যন্ত উত্তম; মাগরিবের পরেও পড়া যায়'],sleep:[fmt(hm(rem.sleep.at)),'বিছানায় শুয়ে; সূরা কাফিরুন পড়ে আর কথা না বলে ঘুমিয়ে পড়ুন'],daily:['সারাদিন','হাঁটতে-বসতে, কাজের ফাঁকে; সংখ্যা নিজের মতো ঠিক করুন']}[s]}
+function win(s){return {wake:['জেগেই','দিনের প্রথম আমল'],morning:[fmt(PT.fajr)+' – '+fmt(PT.sunrise),'ফজরের পর থেকে; সূর্যোদয়ের আগে উত্তম, না পারলে সকালের মধ্যে পড়ে নিন'],salah:['পাঁচ ওয়াক্তে','আয়াতুল কুরসি প্রতি ফরজ নামাজের সালামের পর ১ বার — দিনে মোট ৫ বার'],evening:[fmt(PT.asr)+' – '+fmt(PT.maghrib),'আসরের পর থেকে মাগরিব পর্যন্ত উত্তম; মাগরিবের পরেও পড়া যায়'],sleep:[fmt(hm(rem.sleep.at)),'বিছানায় শুয়ে; সূরা কাফিরুন পড়ে আর কথা না বলে ঘুমিয়ে পড়ুন'],daily:['সারাদিন','হাঁটতে-বসতে, কাজের ফাঁকে; সংখ্যা নিজের মতো ঠিক করুন']}[s]}
 
 /* header */
 function head(){
  let ds;try{ds=new Date().toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})}catch(e){ds=''}
  let hj='';try{const p=new Intl.DateTimeFormat('bn-BD-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(new Date());const g=t=>(p.find(x=>x.type===t)||{}).value||'';hj=g('day')+' '+g('month')+' '+g('year')+' হিজরি (আনুমানিক)'}catch(e){}
  $('#date').textContent=ds+(hj?' • '+hj:'');
- const pc=progress(),C=2*Math.PI*36;
- $('#ring').innerHTML=`<svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="9"/>${pc>0?`<circle cx="44" cy="44" r="36" fill="none" stroke="#5fe0d3" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pc*C).toFixed(1)} ${C.toFixed(1)}"/>`:''}</svg><b>${bn(Math.round(pc*100))}%</b><small>আজকের আমল</small>`;
+ const pc=progress(),C=2*Math.PI*38,ring=$('#ring');
+ if(!ring.querySelector('svg'))ring.innerHTML=`<svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/><circle class="arc" cx="44" cy="44" r="38" fill="none" stroke="url(#ringg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 ${C.toFixed(1)}"/></svg><b></b><small>আজকের আমল</small>`;
+ const arc=ring.querySelector('.arc');requestAnimationFrame(()=>arc.setAttribute('stroke-dasharray',`${pc>0?Math.max(pc*C,.1).toFixed(1):0} ${C.toFixed(1)}`));arc.style.opacity=pc>0?1:0;
+ ring.querySelector('b').textContent=bn(Math.round(pc*100))+'%';
  const h=nowH();let nx=PN.find(([k])=>PT[k]>h);nx=nx?nx[0]:'fajr';
  $('#pt').innerHTML=PN.map(([k,n])=>`<div class="${k===nx?'on':''}"><span>${n}${k===nx?' • পরের':''}</span><b>${fmt(PT[k],1)}</b></div>`).join('');
  drawSky();
 }
 const sky=$('#sky');
+const STARS=[[.03,.2],[.07,.55],[.11,.3],[.15,.7],[.81,.25],[.86,.6],[.9,.18],[.95,.45],[.98,.75],[.05,.85]];
 function drawSky(){
  const W=sky.clientWidth,H=sky.clientHeight;if(!W||!PT.fajr)return;
  const o=h=>(Math.max(0,Math.min(24,h))/24*100).toFixed(2)+'%';const x=h=>h/24*W;const h=nowH();
- const stops=[[0,'#0e1a3d'],[PT.fajr-.6,'#0e1a3d'],[PT.fajr,'#2c3f7c'],[PT.sunrise,'#f0b36a'],[PT.sunrise+1.2,'#8fc6ee'],[PT.maghrib-1.2,'#8fc6ee'],[PT.maghrib,'#e3795f'],[PT.isha,'#28325f'],[PT.isha+.8,'#0e1a3d'],[24,'#0e1a3d']];
- const isDay=h>PT.sunrise&&h<PT.maghrib;const nx=Math.max(54,Math.min(W-54,x(h)));
- sky.innerHTML=`<defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0">${stops.map(([a,c])=>`<stop offset="${o(a)}" stop-color="${c}"/>`).join('')}</linearGradient><linearGradient id="hz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sg)"/><rect width="${W}" height="${H}" fill="url(#hz)"/>`+
- PN.map(([k])=>`<line x1="${x(PT[k]).toFixed(1)}" x2="${x(PT[k]).toFixed(1)}" y1="${H*.58}" y2="${H}" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><circle cx="${x(PT[k]).toFixed(1)}" cy="${H*.58}" r="3" fill="#fff"/>`).join('')+
- `<line x1="${x(h).toFixed(1)}" x2="${x(h).toFixed(1)}" y1="${H*.42}" y2="${H}" stroke="#ff6b5a" stroke-width="3"/>`+
- (isDay?`<circle cx="${x(h).toFixed(1)}" cy="${H*.36}" r="9" fill="#ffd86b"/><circle cx="${x(h).toFixed(1)}" cy="${H*.36}" r="13" fill="#ffd86b" fill-opacity=".3"/>`:(()=>{const cx=x(h),cy=H*.36;return `<path d="M${cx.toFixed(1)} ${(cy-9).toFixed(1)}A9 9 0 1 0 ${cx.toFixed(1)} ${(cy+9).toFixed(1)}A6 9 0 1 1 ${cx.toFixed(1)} ${(cy-9).toFixed(1)}Z" fill="#f4f1e6"/>`})())+
- `<text x="${nx.toFixed(1)}" y="${(H*.2+4).toFixed(1)}" text-anchor="middle">এখন ${fmt(h,1)}</text>`;
+ const stops=[[0,'#0a1534'],[PT.fajr-.6,'#0a1534'],[PT.fajr,'#2c3f7c'],[PT.sunrise,'#f0b36a'],[PT.sunrise+1.2,'#8fc6ee'],[PT.maghrib-1.2,'#8fc6ee'],[PT.maghrib,'#e3795f'],[PT.isha,'#28325f'],[PT.isha+.8,'#0a1534'],[24,'#0a1534']];
+ const isDay=h>PT.sunrise&&h<PT.maghrib,nx=Math.max(54,Math.min(W-54,x(h))),cy=H*.38;
+ const stars=STARS.filter(([sx])=>{const hh=sx*24;return hh<PT.fajr-.3||hh>PT.isha}).map(([sx,sy],i)=>`<circle class="tw" style="animation-delay:${(i*.37).toFixed(2)}s" cx="${(sx*W).toFixed(1)}" cy="${(sy*H*.55).toFixed(1)}" r="${i%3?1.1:1.6}" fill="#fff"/>`).join('');
+ sky.innerHTML=`<defs><linearGradient id="sg" x1="0" x2="1" y1="0" y2="0">${stops.map(([a,c])=>`<stop offset="${o(a)}" stop-color="${c}"/>`).join('')}</linearGradient><linearGradient id="hz" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><radialGradient id="sunG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffb040" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#sg)"/>${stars}<rect width="${W}" height="${H}" fill="url(#hz)"/>`+
+ PN.map(([k])=>`<line x1="${x(PT[k]).toFixed(1)}" x2="${x(PT[k]).toFixed(1)}" y1="${H*.6}" y2="${H}" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><circle cx="${x(PT[k]).toFixed(1)}" cy="${H*.6}" r="3" fill="#fff"/>`).join('')+
+ `<line x1="${x(h).toFixed(1)}" x2="${x(h).toFixed(1)}" y1="${H*.44}" y2="${H}" stroke="#ff6b5a" stroke-width="3" stroke-linecap="round"/>`+
+ (isDay?`<circle class="pulse" cx="${x(h).toFixed(1)}" cy="${cy}" r="10" fill="#ffd86b" fill-opacity=".5"/><circle cx="${x(h).toFixed(1)}" cy="${cy}" r="16" fill="url(#sunG)"/><circle cx="${x(h).toFixed(1)}" cy="${cy}" r="8" fill="#ffe28a"/>`
+  :(()=>{const cx=x(h);return `<circle class="pulse" cx="${cx.toFixed(1)}" cy="${cy}" r="9" fill="#cfe0ff" fill-opacity=".35"/><path d="M${(cx-.46).toFixed(2)} ${(cy-8.99).toFixed(2)}A9 9 0 1 0 ${(cx+8.6).toFixed(2)} ${(cy+2.66).toFixed(2)}A7.4 7.4 0 1 1 ${(cx-.46).toFixed(2)} ${(cy-8.99).toFixed(2)}Z" fill="#f4f1e6"/>`})())+
+ `<text x="${nx.toFixed(1)}" y="${(H*.17+4).toFixed(1)}" text-anchor="middle">এখন ${fmt(h,1)}</text>`;
 }
 if('ResizeObserver' in window){const skyRO=new ResizeObserver(drawSky);skyRO.observe(sky)}else window.addEventListener('resize',drawSky);
 
@@ -324,105 +404,142 @@ function short(a){return a.length>46?a.slice(0,46)+'…':a}
 function rowHTML(d,s){const k=s+':'+d.id,t=tgOf(k,d,s),c=cnt[k]||0,ok=c>=t,p=Math.min(100,Math.round(c/t*100));
  return `<li class="row" tabindex="0" data-open="${d.id}" data-slot="${s}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${bn(t)} বার${d.o?' • ঐচ্ছিক':''} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i></span></div><button class="inc${ok?' done':''}" style="--p:${p}" data-inc="${k}" aria-label="${esc(d.t)}: ${bn(c)}/${bn(t)} — এক বাড়ান"><span>${ok?'✓':bn(c)+'/'+bn(t)}</span></button></li>`}
 const STEPS=[1,3,7,10,11,21,33,40,70,99,100,200,300,500,1000];
-function ctrHTML(k,d,s){const t=tgOf(k,d,s),c=cnt[k]||0,big=t>40,nb=big?33:t,lit=big?(c>=t?33:(c>0&&c%33===0?33:c%33)):Math.min(c,t);
- const r=nb>24?5:nb>12?7:9;let b='';for(let i=0;i<nb;i++){const a=(-90+i*360/nb)*R;b+=`<circle cx="${(100+82*Math.cos(a)).toFixed(1)}" cy="${(100+82*Math.sin(a)).toFixed(1)}" r="${r}" fill="${i<lit?'var(--tq)':'var(--line)'}"/>`}
- return `<div class="ctr" data-k="${k}" data-id="${d?d.id:''}" data-s="${s||''}"><button class="bd" data-tap aria-label="গণনা করুন: ${bn(c)}/${bn(t)}"><svg viewBox="0 0 200 200" aria-hidden="true">${b}</svg><span class="cn"><b>${bn(c)}</b><span>লক্ষ্য ${bn(t)}${big?' • চক্র '+bn(Math.floor(c/33)):''}</span><i>${c>=t?'লক্ষ্য পূর্ণ ✓':'বৃত্তে চাপুন'}</i></span></button>
+function ctrHTML(k,d,s,fx){fx=fx||{};const t=tgOf(k,d,s),c=cnt[k]||0,big=t>40,nb=big?33:t,lit=big?(c>=t?33:(c>0&&c%33===0?33:c%33)):Math.min(c,t);
+ const r=nb>24?7:nb>12?9.5:13,R0=100;let b=`<circle cx="120" cy="120" r="${R0}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6"/>`;
+ for(let i=0;i<nb;i++){const a=(-90+i*360/nb)*Math.PI/180;const on=i<lit;b+=`<circle${on&&fx.pop===i?' class="pp"':''} cx="${(120+R0*Math.cos(a)).toFixed(1)}" cy="${(120+R0*Math.sin(a)).toFixed(1)}" r="${r}" fill="url(#${on?'pearl':'glassbead'})"/>`}
+ return `<div class="ctr" data-k="${k}" data-id="${d?d.id:''}" data-s="${s||''}"><div class="tas3d"><svg class="beads" viewBox="0 0 240 240" aria-hidden="true">${b}</svg><button class="orb${c>=t?' full':''}" data-tap aria-label="গণনা করুন: ${bn(c)}/${bn(t)}"><span class="num${fx.roll?' roll':''}">${bn(c)}</span><span class="lb">লক্ষ্য ${bn(t)}${big?' • চক্র '+bn(Math.floor(c/33)):''}</span><span class="hn">${c>=t?'লক্ষ্য পূর্ণ ✓':'চাপ দিয়ে গুনুন'}</span><span class="rip"></span></button></div>
  <div class="cbar"><button data-undo aria-label="এক কমান">−১</button><span class="tg"><button data-tm aria-label="লক্ষ্য কমান">−</button><span>লক্ষ্য <b>${bn(t)}</b></span><button data-tp aria-label="লক্ষ্য বাড়ান">+</button></span><button data-reset>শূন্য করুন</button></div>
  <p class="cx">${d&&d.fx?'সংখ্যাটি হাদিস অনুযায়ী।':'হাদিসে নির্দিষ্ট সংখ্যা নেই — লক্ষ্য নিজের সুবিধামতো ঠিক করুন।'}</p></div>`}
+const MOON=`<svg class="moon" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="mg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd27a"/><stop offset="1" stop-color="#b5741a"/></radialGradient></defs><path d="M30.77 8.03A24 24 0 1 0 54.93 39.09A19.73 19.73 0 1 1 30.77 8.03Z" fill="url(#mg)"/><path d="M49 14l1.6 3.6 3.6 1.6-3.6 1.6L49 24.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#fff"/></svg>`;
 
 /* views */
-function vToday(){const cs=curSlot(),[n,t]=slotStat(cs),cw=win(cs);
- let h=`<div class="nowc"><div><span class="mut">এখন</span><b>${SLOTS.find(x=>x[0]===cs)[1]}</b><span>${cw[0]} • ${t-n?bn(t-n)+'টি বাকি':'সব পূর্ণ ✓'}</span></div><button class="btn" data-goto="${cs}">শুরু করুন</button></div>`;
- for(const [s,name] of SLOTS){const [a,b]=slotStat(s),w=win(s);h+=`<section class="slot" id="sl-${s}"><div class="sh"><h2>${name}</h2><span class="win">${w[0]}</span><span class="sp">${bn(a)}/${bn(b)} পূর্ণ</span></div><p class="hint">${w[1]}</p><ul class="list">${itemsOf(s).map(d=>rowHTML(d,s)).join('')}</ul></section>`}
- h+=`<section class="slot"><h2>পরিস্থিতি অনুযায়ী</h2><p class="hint">বাইরে যাওয়া, মসজিদ, বিপদ, বদনজর ও বিশেষ প্রয়োজনের দোয়া "সব দোয়া" অংশে আছে।</p><button class="btn ghost" data-tab="lib">সব দোয়া দেখুন</button></section>`;
+const A=(anim,i)=>anim?` rise" style="--d:${i*70}ms`:'';
+function vToday(anim){const cs=curSlot(),[n,t]=slotStat(cs),cw=win(cs);
+ let h=`<div class="glass nowc${A(anim,0)}">${MOON}<div class="tx"><span class="mut">এখন</span><b>${SLOTS.find(x=>x[0]===cs)[1]}</b><span class="mut">${cw[0]} • ${t-n?bn(t-n)+'টি বাকি':'সব পূর্ণ ✓'}</span></div><button class="btn${anim?' shine':''}" data-goto="${cs}">শুরু করুন</button></div>`;
+ SLOTS.forEach(([s,name],i)=>{const [a,b,f]=slotStat(s),w=win(s);h+=`<section class="glass card${A(anim,i+1)}" id="sl-${s}"><div class="sh"><h2>${name}</h2><span class="chip-t">${w[0]}</span><span class="sp">${bn(a)}/${bn(b)} পূর্ণ</span></div><div class="bar"><i style="width:${Math.round(f*100)}%"></i></div><p class="hint">${w[1]}</p><ul class="list">${itemsOf(s).map(d=>rowHTML(d,s)).join('')}</ul></section>`});
+ h+=`<section class="glass card pb${A(anim,7)}"><h2>পরিস্থিতি অনুযায়ী</h2><p class="hint">বাইরে যাওয়া, মসজিদ, বিপদ, বদনজর ও বিশেষ প্রয়োজনের দোয়া "দোয়া" অংশে আছে।</p><button class="btn ghost" data-tab="lib">সব দোয়া দেখুন</button></section>`;
  return h+foot()}
-function libList(q){q=(q||'').trim();let h='';for(const [c,name] of CATS){const it=D.filter(d=>d.c===c&&(!q||(d.t+d.bn+d.m+d.w).includes(q)));if(!it.length)continue;h+=`<h2 class="cath">${name}</h2><ul class="list">${it.map(d=>`<li class="row" tabindex="0" data-open="${d.id}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${esc(d.w)} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i></span></div><span class="chev" aria-hidden="true">›</span></li>`).join('')}</ul>`}return h||'<p class="mut">কিছু পাওয়া যায়নি।</p>'}
-function vLib(){return `<label for="q" class="mut">খুঁজুন</label><input id="q" class="srch" type="search" placeholder="যেমন: ঘুম, বিপদ, সন্তান, দরুদ" autocomplete="off"><div id="libl">${libList('')}</div>`+foot()}
-function vTas(){const it=itemsOf('daily');const opts=it.map(d=>['daily:'+d.id,d.t.split(' (')[0].split(',')[0]]).concat([['free:free','মুক্ত তাসবিহ']]);
+function libList(q,anim){q=(q||'').trim();let h='',i=0;for(const [c,name] of CATS){const it=D.filter(d=>d.c===c&&(!q||(d.t+d.bn+d.m+d.w).includes(q)));if(!it.length)continue;h+=`<section class="glass card${A(anim,i++)}"><h2 class="cath">${name}</h2><ul class="list">${it.map(d=>`<li class="row" tabindex="0" data-open="${d.id}"><div class="rt"><b>${esc(d.t)}</b><span class="ars ar">${esc(short(d.ar))}</span><span class="meta">${esc(d.w)} • <i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i></span></div><span class="chev" aria-hidden="true">›</span></li>`).join('')}</ul></section>`}return h||'<p class="mut">কিছু পাওয়া যায়নি।</p>'}
+function vLib(anim){return `<label for="q" class="mut">খুঁজুন</label><input id="q" class="fld srch" type="search" placeholder="যেমন: ঘুম, বিপদ, সন্তান, দরুদ" autocomplete="off"><div id="libl">${libList('',anim)}</div>`+foot()}
+function vTas(anim){const it=itemsOf('daily');const opts=it.map(d=>['daily:'+d.id,d.t.split(' (')[0].split(',')[0]]).concat([['free:free','মুক্ত তাসবিহ']]);
  const [k]=opts.find(o=>o[0]===tasSel)||opts[0];const id=k.split(':')[1],d=byId[id]||null;
  return `<div class="chips" role="group" aria-label="জিকির বাছুন">${opts.map(([v,l])=>`<button class="chip" data-chip="${v}" aria-pressed="${v===k}">${esc(l)}</button>`).join('')}</div>
- <div class="tasc">${d?`<h2>${esc(d.t)}</h2><p class="ar">${esc(d.ar)}</p><p style="margin:0">${esc(d.bn)}</p>`:'<h2>মুক্ত তাসবিহ</h2><p class="mut">যেকোনো জিকির গুনতে ব্যবহার করুন।</p>'}${ctrHTML(k,d,d?'daily':'')}</div>`+foot()}
-function vRem(){const R2=[['morning','সকালের আমল','pr',[['fajr','ফজরের পর'],['sunrise','সূর্যোদয়ের পর']]],['salah','নামাজের পর আয়াতুল কুরসি','all'],['evening','সন্ধ্যার আমল','pr',[['asr','আসরের পর'],['maghrib','মাগরিবের পর']]],['sleep','ঘুমের আগের আমল','at'],['daily','সারাদিনের জিকির মনে করানো','at']];
- const offs=[0,5,10,15,20,30,45,60];const nt=('Notification' in window)?Notification.permission:'none';
- let h=NAT?natTop():`<h2>রিমাইন্ডার</h2><div class="box warn"><b>জরুরি:</b> অ্যাপটি খোলা থাকলে নির্দিষ্ট সময়ে শব্দ, ভাইব্রেশন ও বার্তা দিয়ে মনে করিয়ে দেবে। অ্যাপ বন্ধ থাকলে ব্রাউজার বাজাতে পারে না — তাই নিশ্চিত হতে নিচের "আজকের সময়গুলো" ফোনের ঘড়ি অ্যাপে অ্যালার্ম হিসেবে দিয়ে রাখুন।</div>
- <p>${nt==='granted'?'নোটিফিকেশন চালু আছে ✓':nt==='none'?'<span class="mut">এই ভিউতে নোটিফিকেশন সমর্থিত নয়; অ্যাপের ভেতরেই বার্তা, শব্দ ও ভাইব্রেশন আসবে।</span>':'<button class="btn" data-notif>নোটিফিকেশন চালু করুন</button>'} <button class="btn ghost" data-test>পরীক্ষা করুন</button></p>`;
+ <div class="glass tasc${A(anim,0)}">${d?`<h2>${esc(d.t)}</h2><p class="ar">${esc(d.ar)}</p><p style="margin:0">${esc(d.bn)}</p>`:'<h2>মুক্ত তাসবিহ</h2><p class="mut">যেকোনো জিকির গুনতে ব্যবহার করুন।</p>'}${ctrHTML(k,d,d?'daily':'')}</div>`+foot()}
+function vRem(anim){const R2=[['morning','সকালের আমল','pr',[['fajr','ফজরের পর'],['sunrise','সূর্যোদয়ের পর']]],['salah','নামাজের পর আয়াতুল কুরসি','all'],['evening','সন্ধ্যার আমল','pr',[['asr','আসরের পর'],['maghrib','মাগরিবের পর']]],['sleep','ঘুমের আগের আমল','at'],['daily','সারাদিনের জিকির মনে করানো','at']];
+ const offs=[0,5,10,15,20,30,45,60];let h='<h2>রিমাইন্ডার</h2>';
+ if(NAT){const st=natSt();h+=`<div class="box ${st.notif?'okb':'warn'}">${st.notif?'<b>ফোনের রিমাইন্ডার চালু আছে ✓</b><br>অ্যাপ বন্ধ থাকলেও, ফোন রিস্টার্ট হলেও নির্দিষ্ট সময়ে শব্দ ও ভাইব্রেশনসহ নোটিফিকেশন আসবে।':'<b>নোটিফিকেশনের অনুমতি দেওয়া নেই।</b> অনুমতি না দিলে রিমাইন্ডার দেখাতে পারবে না।'}</div>
+ <p>${st.notif?'':'<button class="btn" data-nnotif>অনুমতি দিন</button> '}${st.exact?'':'<button class="btn" data-nexact>ঠিক সময়ে বাজানোর অনুমতি দিন</button> '}<button class="btn ghost" data-test>পরীক্ষা করুন</button></p>
+ <p class="mut" style="font-size:14px">কিছু ফোনে (যেমন শাওমি, অপো, ভিভো, রিয়েলমি) ব্যাটারি সেভারের কারণে রিমাইন্ডার দেরিতে আসতে পারে। তখন অ্যাপের ব্যাটারি সেটিং "No restrictions" করে দিন। <button class="btn ghost" data-napp>অ্যাপ সেটিংস খুলুন</button></p>`}
+ else{const nt=('Notification' in window)?Notification.permission:'none';h+=`<div class="box warn"><b>জরুরি:</b> অ্যাপটি খোলা থাকলে নির্দিষ্ট সময়ে শব্দ, ভাইব্রেশন ও বার্তা দিয়ে মনে করিয়ে দেবে। অ্যাপ বন্ধ থাকলে ব্রাউজার বাজাতে পারে না — তাই নিচের "আজকের সময়গুলো" ফোনের ঘড়ি অ্যাপে অ্যালার্ম হিসেবে দিয়ে রাখুন।</div>
+ <p>${nt==='granted'?'নোটিফিকেশন চালু আছে ✓':nt==='none'?'<span class="mut">এই ভিউতে নোটিফিকেশন সমর্থিত নয়; অ্যাপের ভেতরেই বার্তা, শব্দ ও ভাইব্রেশন আসবে।</span>':'<button class="btn" data-notif>নোটিফিকেশন চালু করুন</button>'} <button class="btn ghost" data-test>পরীক্ষা করুন</button></p>`}
+ h+=`<section class="glass card${A(anim,1)}">`;
  for(const [id,name,type,bases] of R2){const r=rem[id],ts=remTimes(id);
-  let ctl='';if(type==='at')ctl=`<input type="time" id="rm-at-${id}" data-rem="${id}" data-f="at" value="${esc(r.at)}" aria-label="${name} সময়">`;
-  else{ctl=(bases?`<select id="rm-base-${id}" data-rem="${id}" data-f="base" aria-label="${name} কখন">${bases.map(([v,l])=>`<option value="${v}"${r.base===v?' selected':''}>${l}</option>`).join('')}</select> `:'')+`<select id="rm-off-${id}" data-rem="${id}" data-f="off" aria-label="${name} কত মিনিট পর">${offs.map(o=>`<option value="${o}"${+r.off===o?' selected':''}>${o?bn(o)+' মিনিট পর':'ঠিক তখনই'}</option>`).join('')}</select>`}
+  let ctl='';if(type==='at')ctl=`<input class="fld" type="time" id="rm-at-${id}" data-rem="${id}" data-f="at" value="${esc(r.at)}" aria-label="${name} সময়">`;
+  else{ctl=(bases?`<select class="fld" id="rm-base-${id}" data-rem="${id}" data-f="base" aria-label="${name} কখন">${bases.map(([v,l])=>`<option value="${v}"${r.base===v?' selected':''}>${l}</option>`).join('')}</select> `:'')+`<select class="fld" id="rm-off-${id}" data-rem="${id}" data-f="off" aria-label="${name} কত মিনিট পর">${offs.map(o=>`<option value="${o}"${+r.off===o?' selected':''}>${o?bn(o)+' মিনিট পর':'ঠিক তখনই'}</option>`).join('')}</select>`}
   h+=`<div class="rm"><label class="sw"><input type="checkbox" id="rm-on-${id}" data-rem="${id}" data-f="on"${r.on?' checked':''} aria-label="${name} চালু"><span></span></label><div class="rt"><b>${name}</b><span class="mut">আজ: ${ts.map(t=>fmt(t)).join(', ')}</span></div>${ctl}</div>`}
+ h+='</section>';
  const on=Object.keys(rem).filter(k=>rem[k].on);
  h+=`<div class="box"><b>${NAT?'আজ যে সময়গুলোতে বাজবে':'ফোনের অ্যালার্মে দেওয়ার জন্য আজকের সময়গুলো'}</b><ul class="tl">${on.length?on.map(k=>`<li><span>${R2.find(x=>x[0]===k)[1]}</span><b>${remTimes(k).map(t=>fmt(t)).join(', ')}</b></li>`).join(''):'<li>কোনো রিমাইন্ডার চালু নেই</li>'}</ul><p class="mut" style="margin:8px 0 0;font-size:14px">${NAT?'নামাজের সময় বদলালে অ্যাপ নিজেই প্রতিদিনের সময় মিলিয়ে নেয়।':'নামাজের সময় প্রতিদিন একটু বদলায়; মাসে একবার অ্যালার্মের সময় মিলিয়ে নিন।'}</p></div>`;
+ h+=`<section class="glass card pb${A(anim,2)}"><h2>দেখার ধরন</h2><div class="rm" style="border-top:0"><label class="sw"><input type="checkbox" id="lite" data-lite${lite?' checked':''} aria-label="হালকা মোড"><span></span></label><div class="rt"><b>হালকা মোড</b><span class="mut">পুরোনো বা ধীর ফোনে কাচের ঝাপসা ভাব, চলমান আলো ও অ্যানিমেশন বন্ধ করে অ্যাপ দ্রুত চালায়।</span></div></div></section>`;
  return h+foot()}
-function vX(){return `<h2>যেসব দাবির ভিত্তি নেই</h2><p class="hint">আপনার পাঠানো কার্ডের যেসব ফজিলত বা নিয়ম কুরআন-হাদিসে প্রমাণিত নয়, সেগুলো এখানে। এগুলো অ্যাপের দৈনিক আমলে রাখা হয়নি।</p>`+X.map(([c,v,go])=>`<article class="xc"><p class="cl">কার্ডের দাবি</p><h3>${esc(c)}</h3><p>${esc(v)}</p>${go?`<button class="btn ghost" data-open="${go}">সঠিক দোয়া দেখুন</button>`:''}</article>`).join('')+foot()}
-function natTop(){const st=natSt();return `<h2>রিমাইন্ডার</h2><div class="box${st.notif?'':' warn'}">${st.notif?'<b>ফোনের রিমাইন্ডার চালু আছে ✓</b><br>অ্যাপ বন্ধ থাকলেও, ফোন রিস্টার্ট হলেও নির্দিষ্ট সময়ে শব্দ ও ভাইব্রেশনসহ নোটিফিকেশন আসবে।':'<b>নোটিফিকেশনের অনুমতি দেওয়া নেই।</b> অনুমতি না দিলে রিমাইন্ডার দেখাতে পারবে না।'}</div>
- <p>${st.notif?'':'<button class="btn" data-nnotif>অনুমতি দিন</button> '}${st.exact?'':'<button class="btn" data-nexact>ঠিক সময়ে বাজানোর অনুমতি দিন</button> '}<button class="btn ghost" data-test>পরীক্ষা করুন</button></p>
- <p class="mut" style="font-size:14px">কিছু ফোনে (যেমন শাওমি, অপো, ভিভো, রিয়েলমি) ব্যাটারি সেভারের কারণে রিমাইন্ডার দেরিতে আসতে পারে। তখন অ্যাপের ব্যাটারি সেটিং "No restrictions / কোনো বাধা নেই" করে দিন। <button class="btn ghost" data-napp>অ্যাপ সেটিংস খুলুন</button></p>`}
+function vX(anim){return `<h2>যেসব দাবির ভিত্তি নেই</h2><p class="hint">আপনার পাঠানো কার্ডের যেসব ফজিলত বা নিয়ম কুরআন-হাদিসে প্রমাণিত নয়, সেগুলো এখানে। এগুলো অ্যাপের দৈনিক আমলে রাখা হয়নি।</p>`+X.map(([c,v,go],i)=>`<article class="glass xc${A(anim,i)}"><p class="cl">কার্ডের দাবি</p><h3>${esc(c)}</h3><p>${esc(v)}</p>${go?`<button class="btn ghost" data-open="${go}">সঠিক দোয়া দেখুন</button>`:''}</article>`).join('')+foot()}
 function foot(){return `<p class="foot">নামাজের সময় করাচি পদ্ধতি (ফজর-এশা ১৮°) ও হানাফি আসর অনুযায়ী হিসাব করা, আনুমানিক; স্থানীয় মসজিদের সময় মেনে চলুন। দোয়ার সূত্র ও মান হাদিস-গবেষকদের প্রকাশিত মূল্যায়ন থেকে নেওয়া; মতভেদপূর্ণ বিষয়ে নির্ভরযোগ্য আলেমের পরামর্শ নিন। ${NAT?'অগ্রগতি এই ফোনে সংরক্ষিত থাকে; অ্যাপ আনইনস্টল করলে মুছে যাবে।':'অগ্রগতি শুধু এই ফোনের ব্রাউজারে সংরক্ষিত থাকে।'}</p>`}
 
-function render(){const v=$('#view');v.innerHTML={today:vToday,lib:vLib,tas:vTas,rem:vRem,x:vX}[tab]();document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));head()}
+const V={today:vToday,lib:vLib,tas:vTas,rem:vRem,x:vX};
+function moveBlob(stretch){const b=$('#tabs [aria-selected=true]'),bl=$('#blob');if(!b)return;bl.style.width=b.offsetWidth+'px';bl.style.transform=`translateX(${b.offsetLeft}px)`;if(stretch&&fxOn()){bl.classList.remove('st');void bl.offsetWidth;bl.classList.add('st')}}
+function render(anim){const v=$('#view');v.innerHTML=V[tab](anim);if(anim){v.classList.remove('swap');void v.offsetWidth;v.classList.add('swap')}document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));moveBlob(anim);head()}
+window.addEventListener('resize',()=>moveBlob(false));
 
 /* sheet */
-function openSheet(id,s){const d=byId[id];if(!d)return;lastFocus=document.activeElement;
+function openSheet(id,s){const d=byId[id];if(!d)return;clearTimeout(closing);lastFocus=document.activeElement;
  const slot=s||(d.s?Object.keys(d.s)[0]:''),k=(slot||'x')+':'+id;
  $('#sbody').innerHTML=`<p style="margin:0"><i class="g ${GR[d.g][1]}">${GR[d.g][0]}</i>${d.o?' <i class="g gn">ঐচ্ছিক</i>':''}</p><h3 id="stt">${esc(d.t)}</h3><p style="margin:0"><b>কখন:</b> ${esc(d.w)}</p>
  <div class="arbox ar">${esc(d.ar)}</div><dl class="kv"><dt>উচ্চারণ</dt><dd class="bnp">${esc(d.bn)}</dd><dt>অর্থ</dt><dd>${esc(d.m)}</dd>${d.f?`<dt>ফজিলত</dt><dd>${esc(d.f)}</dd>`:''}<dt>সূত্র</dt><dd>${esc(d.src)}</dd></dl>
  ${d.nt?`<div class="fix"><b>কার্ডে যা ঠিক করা হয়েছে</b><p>${esc(d.nt)}</p></div>`:''}${ctrHTML(k,d,slot)}`;
- $('#sheet').hidden=false;document.body.style.overflow='hidden';if(NAT)try{NAT.setSheet(true)}catch(e){}$('#sheet .x').focus()}
-function closeSheet(){if(NAT)try{NAT.setSheet(false)}catch(e){}$('#sheet').hidden=true;document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+ const sh=$('#sheet');sh.classList.remove('out');sh.hidden=false;sh.querySelector('.panel').scrollTop=0;document.body.style.overflow='hidden';if(NAT)try{NAT.setSheet(true)}catch(e){}$('#sheet .x').focus()}
+let closing=0;
+function closeSheet(){const sh=$('#sheet');if(sh.hidden)return;if(NAT)try{NAT.setSheet(false)}catch(e){}
+ const done=()=>{sh.hidden=true;sh.classList.remove('out');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}};
+ if(fxOn()){sh.classList.add('out');clearTimeout(closing);closing=setTimeout(done,280)}else done()}
 
 /* feedback */
 let AC=null;function unlock(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
-function beep(n){if(!AC)return;try{for(let i=0;i<(n||2);i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.22;o.frequency.value=i%2?880:660;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.21)}}catch(e){}}
+function beep(n){if(!AC)return;try{for(let i=0;i<(n||2);i++){const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.22;o.frequency.value=i%2?880:660;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.21)}}catch(e){}}
 const vib=p=>{try{if(NAT){NAT.vib(String([].concat(p)));return}navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-let tT;function toast(msg,act){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button data-goto="${act}">খুলুন</button>`:''}`;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},act?15000:2600)}
+let tT;function toast(msg,act){const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${act?`<button data-goto="${act}">খুলুন</button>`:''}`;t.hidden=true;void t.offsetWidth;t.hidden=false;clearTimeout(tT);tT=setTimeout(()=>{t.hidden=true},act?15000:2600)}
+const FXC=['#ffd27a','#5fe0d3','#ffffff','#7ea2ff','#ff9db0'];
+function burst(el,n,spread){if(!fxOn()||!el||!el.animate)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,fx=$('#fx');
+ for(let i=0;i<n;i++){const p=document.createElement('i'),sz=4+Math.random()*7,star=i%3===0,ang=Math.random()*Math.PI*2,dist=(spread||120)*(.45+Math.random()*.75);
+  p.style.cssText=`left:${cx}px;top:${cy}px;width:${sz}px;height:${sz}px;background:${FXC[i%FXC.length]};border-radius:${star?'0':'50%'};${star?'clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:'+(sz*2)+'px;height:'+(sz*2)+'px;':''}box-shadow:0 0 8px ${FXC[i%FXC.length]}`;
+  fx.appendChild(p);
+  const a=p.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(ang)*dist}px),calc(-50% + ${Math.sin(ang)*dist+40}px)) rotate(${Math.random()*540-270}deg) scale(1)`,opacity:0}],{duration:800+Math.random()*600,easing:'cubic-bezier(.15,.75,.3,1)'});
+  a.onfinish=()=>p.remove()}}
 
-function bump(k,delta){const [s,id]=k.split(':'),d=byId[id]||null,t=tgOf(k,d,s==='free'||s==='x'?'':s),b=cnt[k]||0,c=Math.max(0,b+delta);cnt[k]=c;LS.set('amal:c:'+day,cnt);
- if(delta>0){vib(12);if(b<t&&c>=t){vib([60,40,60,40,120]);beep(3);toast('মাশাআল্লাহ! লক্ষ্য পূর্ণ হয়েছে')}}
- refresh(k)}
-function refresh(k){document.querySelectorAll('.ctr').forEach(el=>{if(el.dataset.k!==k)return;const f=el.contains(document.activeElement);const id=el.dataset.id,d=byId[id]||null;el.outerHTML=ctrHTML(k,d,el.dataset.s);if(f){const n=[...document.querySelectorAll('.ctr')].find(x=>x.dataset.k===k);n&&n.querySelector('.bd').focus()}});
- if(tab==='today'){const y=window.scrollY;$('#view').innerHTML=vToday();window.scrollTo(0,y)}head()}
-function setTgt(k,dir){const [s,id]=k.split(':'),d=byId[id]||null,t=tgOf(k,d,s==='free'||s==='x'?'':s);let n=t;if(dir>0)n=STEPS.find(x=>x>t)||t;else n=[...STEPS].reverse().find(x=>x<t)||t;tgt[k]=n;LS.set('amal:tgt',tgt);refresh(k)}
+function bump(k,delta,src){const [s,id]=k.split(':'),d=byId[id]||null,t=tgOf(k,d,s==='free'||s==='x'?'':s),b=cnt[k]||0,c=Math.max(0,b+delta);cnt[k]=c;LS.set('amal:c:'+day,cnt);
+ const big=t>40,popIdx=delta>0?(big?((c-1)%33):c-1):-1;
+ refresh(k,{pop:popIdx,roll:true},b);
+ if(delta>0){vib(12);
+  document.querySelectorAll('.ctr').forEach(el=>{if(el.dataset.k!==k)return;const rp=el.querySelector('.rip');if(rp&&fxOn()){rp.classList.add('go')}});
+  if(src&&src.classList&&src.classList.contains('inc'))burst(document.querySelector(`[data-inc="${k}"]`),8,46);
+  if(b<t&&c>=t){vib([60,40,60,40,120]);beep(3);toast('মাশাআল্লাহ! লক্ষ্য পূর্ণ হয়েছে');burst(document.querySelector(`.ctr[data-k="${k}"] .orb`)||document.querySelector(`[data-inc="${k}"]`),34,170)}}}
+function refresh(k,fx,prev){document.querySelectorAll('.ctr').forEach(el=>{if(el.dataset.k!==k)return;const f=el.contains(document.activeElement);const id=el.dataset.id,d=byId[id]||null;el.outerHTML=ctrHTML(k,d,el.dataset.s,fx);if(f){const n=document.querySelector(`.ctr[data-k="${k}"] .orb`);n&&n.focus({preventScroll:true})}});
+ if(tab==='today'){const y=window.scrollY;$('#view').innerHTML=vToday(false);window.scrollTo(0,y);
+  const btn=document.querySelector(`[data-inc="${k}"]`);if(btn&&prev!=null){const [s,id]=k.split(':'),d=byId[id],t=tgOf(k,d,s),np=btn.style.getPropertyValue('--p');btn.style.setProperty('--p',Math.min(100,Math.round(prev/t*100)));void btn.offsetWidth;requestAnimationFrame(()=>btn.style.setProperty('--p',np));if((cnt[k]||0)>prev){btn.classList.add('pop')}}}
+ head()}
+function setTgt(k,dir){const [s,id]=k.split(':'),d=byId[id]||null,t=tgOf(k,d,s==='free'||s==='x'?'':s);let n=t;if(dir>0)n=STEPS.find(x=>x>t)||t;else n=[...STEPS].reverse().find(x=>x<t)||t;tgt[k]=n;LS.set('amal:tgt',tgt);refresh(k,{roll:true})}
 
 /* reminders */
 function remTimes(id){const r=rem[id];if(id==='salah')return ['fajr','dhuhr','asr','maghrib','isha'].map(p=>PT[p]+r.off/60);if(r.at)return [hm(r.at)];return [PT[r.base]+r.off/60]}
 const RMSG={morning:['সকালের আমলের সময় হয়েছে','morning'],salah:['নামাজের পর আয়াতুল কুরসি পড়ুন','salah'],evening:['সন্ধ্যার আমলের সময় হয়েছে','evening'],sleep:['ঘুমের আগের আমল: আয়াতুল কুরসি ও সূরা কাফিরুন','sleep'],daily:['আজকের জিকির পূর্ণ করুন','daily']};
 function fire(id){const [msg,go]=RMSG[id];vib([300,150,300,150,300]);beep(4);toast('আমল সাথী: '+msg,go);try{if('Notification' in window&&Notification.permission==='granted')new Notification('আমল সাথী',{body:msg,tag:'amal-'+id})}catch(e){}}
-function tick(){const k=todayKey();if(k!==day){day=k;cnt=LS.get('amal:c:'+day)||{};fired={};calc();render();return}
+function tick(){const k=todayKey();if(k!==day){day=k;cnt=LS.get('amal:c:'+day)||{};fired={};calc();render(false);return}
  const m=nowH()*60;if(!NAT)for(const id in rem){if(!rem[id].on)continue;remTimes(id).forEach((t,i)=>{const tm=Math.round(t*60),fk=id+i;if(m>=tm&&m<tm+30&&!fired[fk]){fired[fk]=1;LS.set('amal:f:'+day,fired);fire(id)}})}
  drawSky()}
+function gotoSlot(s){closeSheet();$('#toast').hidden=true;if(tab!=='today'){tab='today';render(true)}const sec=$('#sl-'+s);sec&&setTimeout(()=>sec.scrollIntoView({behavior:fxOn()?'smooth':'auto',block:'start'}),60)}
+
+/* motion: device tilt moves the glass highlights; mouse tilts cards in 3D */
+let gq=null,gxv=0,gyv=0;
+function setG(x,y){if(!fxOn())return;x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));if(Math.abs(x-gxv)<.03&&Math.abs(y-gyv)<.03)return;gxv=x;gyv=y;if(gq)return;gq=requestAnimationFrame(()=>{gq=null;root.style.setProperty('--gx',gxv.toFixed(2));root.style.setProperty('--gy',gyv.toFixed(2))})}
+window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;setG(e.gamma/35,(e.beta-40)/35)},{passive:true});
+if(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+ document.addEventListener('pointermove',e=>{setG(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1);if(!fxOn())return;const c=e.target.closest&&e.target.closest('.card,.nowc,.xc,.tasc');document.querySelectorAll('.tilt').forEach(x=>{if(x!==c){x.classList.remove('tilt');x.style.transform=''}});if(!c)return;const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;c.classList.add('tilt');c.style.transition='transform .2s ease-out';c.style.transform=`perspective(1100px) rotateX(${(-py*4).toFixed(2)}deg) rotateY(${(px*5).toFixed(2)}deg)`},{passive:true});
+ document.addEventListener('pointerleave',()=>document.querySelectorAll('.tilt').forEach(x=>{x.classList.remove('tilt');x.style.transform=''}))}
+let calmT;window.addEventListener('scroll',()=>{root.classList.add('calm');clearTimeout(calmT);calmT=setTimeout(()=>root.classList.remove('calm'),260)},{passive:true});
 
 /* events */
 document.addEventListener('pointerdown',unlock,{passive:true});
 document.addEventListener('click',e=>{const t=e.target;let el;
- if(el=t.closest('[data-inc]')){e.stopPropagation();bump(el.dataset.inc,1);return}
- if(el=t.closest('[data-tap]')){bump(el.closest('.ctr').dataset.k,1);return}
- if(el=t.closest('[data-undo]')){bump(el.closest('.ctr').dataset.k,-1);return}
- if(el=t.closest('[data-reset]')){const k=el.closest('.ctr').dataset.k;cnt[k]=0;LS.set('amal:c:'+day,cnt);refresh(k);return}
+ if(el=t.closest('[data-inc]')){e.stopPropagation();bump(el.dataset.inc,1,el);return}
+ if(el=t.closest('[data-tap]')){bump(el.closest('.ctr').dataset.k,1,el);return}
+ if(el=t.closest('[data-undo]')){bump(el.closest('.ctr').dataset.k,-1,el);return}
+ if(el=t.closest('[data-reset]')){const k=el.closest('.ctr').dataset.k;const p=cnt[k]||0;cnt[k]=0;LS.set('amal:c:'+day,cnt);refresh(k,{roll:true},p);return}
  if(el=t.closest('[data-tp]')){setTgt(el.closest('.ctr').dataset.k,1);return}
  if(el=t.closest('[data-tm]')){setTgt(el.closest('.ctr').dataset.k,-1);return}
  if(el=t.closest('[data-close]')){closeSheet();return}
- if(el=t.closest('[data-goto]')){closeSheet();$('#toast').hidden=true;const s=el.dataset.goto;if(tab!=='today'){tab='today';render()}const sec=$('#sl-'+s);sec&&sec.scrollIntoView({behavior:'smooth'});return}
+ if(el=t.closest('[data-goto]')){gotoSlot(el.dataset.goto);return}
  if(el=t.closest('[data-open]')){openSheet(el.dataset.open,el.dataset.slot);return}
- if(el=t.closest('[data-tab]')){tab=el.dataset.tab;render();window.scrollTo(0,0);return}
- if(el=t.closest('[data-chip]')){tasSel=el.dataset.chip;render();return}
- if(t.closest('[data-notif]')){try{Notification.requestPermission().then(()=>render()).catch(()=>{})}catch(e){}return}
+ if(el=t.closest('[data-tab]')){if(el.dataset.tab===tab&&el.closest('#tabs')){window.scrollTo({top:0,behavior:fxOn()?'smooth':'auto'});return}tab=el.dataset.tab;render(true);window.scrollTo(0,0);return}
+ if(el=t.closest('[data-chip]')){tasSel=el.dataset.chip;render(false);const tc=$('.tasc');tc&&tc.classList.add('rise');return}
+ if(t.closest('[data-notif]')){try{Notification.requestPermission().then(()=>render(false)).catch(()=>{})}catch(e){}return}
  if(t.closest('[data-test]')){if(NAT){try{NAT.test()}catch(e){}toast('পরীক্ষার নোটিফিকেশন পাঠানো হয়েছে')}else{unlock();setTimeout(()=>fire('morning'),300)}return}
  if(t.closest('[data-nnotif]')){try{NAT.askNotif()}catch(e){}return}
  if(t.closest('[data-nexact]')){try{NAT.openExact()}catch(e){}return}
  if(t.closest('[data-napp]')){try{NAT.openApp()}catch(e){}return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('li[data-open]')){e.preventDefault();openSheet(e.target.dataset.open,e.target.dataset.slot)}});
-document.addEventListener('input',e=>{if(e.target.id==='q')$('#libl').innerHTML=libList(e.target.value)});
+document.addEventListener('input',e=>{if(e.target.id==='q')$('#libl').innerHTML=libList(e.target.value,false)});
 document.addEventListener('change',e=>{const el=e.target;
- if(el.id==='city'){set.city=el.value;LS.set('amal:set',set);calc();render();syncNat();return}
- if(el.dataset.rem){const r=rem[el.dataset.rem],f=el.dataset.f;r[f]=f==='on'?el.checked:f==='off'?+el.value:el.value;LS.set('amal:rem',rem);syncNat();render();const n=$('#'+el.id);n&&n.focus()}});
+ if(el.id==='city'){set.city=el.value;LS.set('amal:set',set);calc();render(false);syncNat();return}
+ if(el.id==='lite'){lite=el.checked;LS.set('amal:lite',lite);applyLite();if(lite){root.style.setProperty('--gx',0);root.style.setProperty('--gy',0)}return}
+ if(el.dataset.rem){const r=rem[el.dataset.rem],f=el.dataset.f;r[f]=f==='on'?el.checked:f==='off'?+el.value:el.value;LS.set('amal:rem',rem);syncNat();render(false);const n=$('#'+el.id);n&&n.focus({preventScroll:true})}});
+document.addEventListener('animationend',e=>{const c=e.target.classList;if(c&&c.contains('go'))c.remove('go');if(c&&c.contains('rise')){c.remove('rise');e.target.style.removeProperty('--d')}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
 
-$('#city').innerHTML=Object.entries(CITY).map(([k,v])=>`<option value="${k}"${k===set.city?' selected':''}>${v[0]}</option>`).join('');
-window.amalGoto=s=>{closeSheet();$('#toast').hidden=true;if(tab!=='today'){tab='today';render()}const sec=$('#sl-'+s);sec&&sec.scrollIntoView()};
+window.amalGoto=gotoSlot;
 window.amalCloseSheet=closeSheet;
-window.amalResume=()=>{tick();if(tab==='rem')render()};
-calc();render();syncNat();setInterval(tick,20000);
+window.amalResume=()=>{tick();if(tab==='rem')render(false)};
+$('#city').innerHTML=Object.entries(CITY).map(([k,v])=>`<option value="${k}"${k===set.city?' selected':''}>${v[0]}</option>`).join('');
+calc();render(true);syncNat();setInterval(tick,20000);
 }
 </script>
 </body>

@@ -35,7 +35,7 @@ class MainActivity : Activity() {
         Reminders.ensureChannel(this)
 
         web = WebView(this)
-        web.setBackgroundColor(Color.WHITE)
+        web.setBackgroundColor(Color.parseColor("#060A1C"))
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.mediaPlaybackRequiresUserGesture = false
