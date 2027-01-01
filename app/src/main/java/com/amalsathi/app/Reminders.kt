@@ -26,15 +26,22 @@ import kotlin.math.roundToLong
  */
 object Reminders {
     const val CH = "amal_reminders_v1"
-    val IDS = listOf("morning", "salah", "evening", "sleep", "daily")
+    const val CH_PRAYER = "amal_prayer_v1"
+
+    // New ids go at the end: the position is part of each alarm's request code.
+    val IDS = listOf("morning", "salah", "evening", "sleep", "daily", "prayer")
+    private val PRAYERS = linkedMapOf(
+        "fajr" to "ফজরের", "dhuhr" to "যোহরের", "asr" to "আসরের", "maghrib" to "মাগরিবের", "isha" to "এশার"
+    )
 
     private const val DEF = """{"lat":23.8103,"lng":90.4125,"rem":{"morning":{"on":true,"base":"fajr","off":15},"salah":{"on":false,"off":10},"evening":{"on":true,"base":"maghrib","off":10},"sleep":{"on":true,"at":"22:30"},"daily":{"on":false,"at":"14:00"}}}"""
 
     private val TEXT = mapOf(
         "morning" to Pair("সকালের আমলের সময় হয়েছে", "ফজরের পরের দোয়াগুলো পড়ে নিন। খুলতে চাপুন।"),
-        "salah" to Pair("নামাজের পর আয়াতুল কুরসি", "সালামের পর আয়াতুল কুরসি ১ বার পড়ুন।"),
+        "salah" to Pair("নামাজের পরের যিকির", "ইস্তিগফার, তাসবিহ ও আয়াতুল কুরসি পড়ে নিন। খুলতে চাপুন।"),
+        "prayer" to Pair("নামাজের সময় হয়েছে", "স্থানীয় মসজিদের সময় মেনে নামাজ পড়ুন।"),
         "evening" to Pair("সন্ধ্যার আমলের সময় হয়েছে", "সন্ধ্যার দোয়াগুলো পড়ে নিন। খুলতে চাপুন।"),
-        "sleep" to Pair("ঘুমের আগের আমল", "আয়াতুল কুরসি ও সূরা কাফিরুন পড়ে ঘুমাতে যান।"),
+        "sleep" to Pair("ঘুমের আগের আমল", "আয়াতুল কুরসি, তিন কুল ও ঘুমের দোয়া পড়ে নিন। খুলতে চাপুন।"),
         "daily" to Pair("আজকের জিকির", "ইস্তেগফার, দরুদ ও জিকির পূর্ণ করুন।"),
         "test" to Pair("পরীক্ষা: রিমাইন্ডার কাজ করছে", "নির্দিষ্ট সময়ে এভাবেই মনে করিয়ে দেওয়া হবে।")
     )
@@ -61,6 +68,12 @@ object Reminders {
     fun ensureChannel(ctx: Context) {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
+        if (nm.getNotificationChannel(CH_PRAYER) == null) {
+            val p = NotificationChannel(CH_PRAYER, "নামাজের সময়", NotificationManager.IMPORTANCE_HIGH)
+            p.description = "পাঁচ ওয়াক্ত নামাজের সময় জানায়"
+            p.enableVibration(true)
+            nm.createNotificationChannel(p)
+        }
         if (nm.getNotificationChannel(CH) != null) return
         val ch = NotificationChannel(CH, "আমলের রিমাইন্ডার", NotificationManager.IMPORTANCE_HIGH)
         ch.description = "সকাল, সন্ধ্যা, নামাজের পর ও ঘুমের আগের আমল মনে করিয়ে দেয়"
@@ -93,8 +106,13 @@ object Reminders {
     fun notify(ctx: Context, id: String) {
         ensureChannel(ctx)
         if (!canNotify(ctx)) return
-        val text = TEXT[id] ?: return
-        val slot = if (id == "test") "morning" else id
+        var text = TEXT[id] ?: return
+        if (id == "prayer") nearestPrayer(cfg(ctx))?.let { text = Pair("$it ওয়াক্ত শুরু হয়েছে", text.second) }
+        val slot = when (id) {
+            "test" -> "morning"
+            "prayer" -> "salah"
+            else -> id
+        }
         val idx = IDS.indexOf(id).let { if (it < 0) 9 else it }
 
         val open = Intent(ctx, MainActivity::class.java)
@@ -107,7 +125,7 @@ object Reminders {
 
         val b: Notification.Builder =
             if (Build.VERSION.SDK_INT >= 26) {
-                Notification.Builder(ctx, CH)
+                Notification.Builder(ctx, if (id == "prayer") CH_PRAYER else CH)
             } else {
                 Notification.Builder(ctx)
                     .setPriority(Notification.PRIORITY_HIGH)
@@ -156,6 +174,32 @@ object Reminders {
         }
     }
 
+    private fun midnight(day: Calendar): Long = (day.clone() as Calendar).apply {
+        set(Calendar.HOUR_OF_DAY, 0)
+        set(Calendar.MINUTE, 0)
+        set(Calendar.SECOND, 0)
+        set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+
+    private fun prayerTimes(c: JSONObject, day: Calendar): Map<String, Double> {
+        val tz = TimeZone.getDefault().getOffset(midnight(day) + 12 * 3_600_000L) / 3_600_000.0
+        return Prayer.times(
+            day.get(Calendar.YEAR), day.get(Calendar.MONTH) + 1, day.get(Calendar.DAY_OF_MONTH),
+            c.optDouble("lat", 23.8103), c.optDouble("lng", 90.4125), tz, c.optInt("asr", 1).coerceIn(1, 2)
+        )
+    }
+
+    /** Name of the prayer whose reminder is ringing now (an inexact alarm may be some minutes late). */
+    private fun nearestPrayer(c: JSONObject): String? {
+        val day = Calendar.getInstance()
+        val off = (c.optJSONObject("rem")?.optJSONObject("prayer")?.optDouble("off", 0.0) ?: 0.0) / 60.0
+        val now = (System.currentTimeMillis() - midnight(day)) / 3_600_000.0
+        val pt = prayerTimes(c, day)
+        return PRAYERS.entries.filter { now >= (pt[it.key] ?: 99.0) + off - 0.05 }
+            .maxByOrNull { pt[it.key] ?: 0.0 }
+            ?.takeIf { now - (pt[it.key] ?: 0.0) - off < 1.0 }?.value
+    }
+
     private fun hm(s: String): Double {
         val p = s.split(":")
         val h = p.getOrNull(0)?.trim()?.toIntOrNull() ?: 0
@@ -166,25 +210,16 @@ object Reminders {
     private fun candidates(c: JSONObject, id: String, day: Calendar): List<Long> {
         val r = c.optJSONObject("rem")?.optJSONObject(id) ?: return emptyList()
         if (!r.optBoolean("on", false)) return emptyList()
-        val midnight = (day.clone() as Calendar).apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.timeInMillis
+        val midnight = midnight(day)
 
         val at = r.optString("at", "")
         val hours: List<Double> =
             if (at.isNotEmpty()) {
                 listOf(hm(at))
             } else {
-                val tz = TimeZone.getDefault().getOffset(midnight + 12 * 3_600_000L) / 3_600_000.0
-                val pt = Prayer.times(
-                    day.get(Calendar.YEAR), day.get(Calendar.MONTH) + 1, day.get(Calendar.DAY_OF_MONTH),
-                    c.optDouble("lat", 23.8103), c.optDouble("lng", 90.4125), tz
-                )
+                val pt = prayerTimes(c, day)
                 val off = r.optDouble("off", 0.0) / 60.0
-                if (id == "salah") {
+                if (id == "salah" || id == "prayer") {
                     listOf("fajr", "dhuhr", "asr", "maghrib", "isha").map { (pt[it] ?: 0.0) + off }
                 } else {
                     listOf((pt[r.optString("base", "fajr")] ?: pt["fajr"] ?: 5.0) + off)

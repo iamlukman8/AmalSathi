@@ -7,12 +7,19 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.location.Location
+import android.location.LocationListener
+import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.Settings
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
@@ -21,6 +28,7 @@ import android.webkit.WebViewClient
 import org.json.JSONObject
 import java.io.File
 import java.lang.ref.WeakReference
+import java.util.Locale
 
 /** Shows the Amal Sathi page (assets/index.html) and gives it phone features through AmalNative. */
 class MainActivity : Activity() {
@@ -30,6 +38,9 @@ class MainActivity : Activity() {
     private var sheetOpen = false
     private var pendingGoto: String? = null
     private var loaded = false
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
+    private var pendingSay: Pair<String, String>? = null
 
     companion object {
         @Volatile
@@ -90,6 +101,8 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         if (current?.get() === this) current = null
+        tts?.shutdown()
+        tts = null
         super.onDestroy()
     }
 
@@ -110,6 +123,113 @@ class MainActivity : Activity() {
         web.evaluateJavascript("window.amalGoto&&amalGoto('$safe')", null)
     }
 
+    override fun onPause() {
+        tts?.stop()
+        js("window.amalTts&&amalTts('done')")
+        super.onPause()
+    }
+
+    // ---- reading aloud with the phone's own text-to-speech
+    private fun say(text: String, lang: String) {
+        val t = tts
+        if (t == null) {
+            pendingSay = Pair(text, lang)
+            tts = TextToSpeech(this) { status ->
+                ttsReady = status == TextToSpeech.SUCCESS
+                val p = pendingSay
+                pendingSay = null
+                if (!ttsReady) {
+                    tts?.shutdown()
+                    tts = null
+                    js("window.amalTts&&amalTts('fail')")
+                } else if (p != null) {
+                    say(p.first, p.second)
+                }
+            }
+            return
+        }
+        if (!ttsReady) {
+            pendingSay = Pair(text, lang)
+            return
+        }
+        val want = if (lang == "ar") listOf(Locale("ar"), Locale("ar", "SA"), Locale("ar", "EG"))
+        else listOf(Locale("bn", "BD"), Locale("bn", "IN"), Locale("bn"))
+        if (want.none { t.setLanguage(it) >= TextToSpeech.LANG_AVAILABLE }) {
+            js("window.amalTts&&amalTts('nolang')")
+            return
+        }
+        t.setSpeechRate(0.8f)
+        t.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(id: String?) = Unit
+            override fun onDone(id: String?) = js("window.amalTts&&amalTts('done')")
+
+            @Deprecated("Deprecated in Java")
+            override fun onError(id: String?) = js("window.amalTts&&amalTts('fail')")
+        })
+        val max = TextToSpeech.getMaxSpeechInputLength() - 1
+        if (t.speak(text.take(max), TextToSpeech.QUEUE_FLUSH, null, "amal") == TextToSpeech.ERROR) {
+            js("window.amalTts&&amalTts('fail')")
+        }
+    }
+
+    // ---- approximate location, only when the button in settings is pressed
+    private fun place(l: Location?) {
+        js(if (l == null) "window.amalPlace&&amalPlace(null)" else "window.amalPlace&&amalPlace(${l.latitude},${l.longitude})")
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun findPlace() {
+        val lm = getSystemService(LocationManager::class.java)
+        if (lm == null) {
+            place(null)
+            return
+        }
+        try {
+            val names = lm.getProviders(true)
+            val last = names.mapNotNull {
+                try {
+                    lm.getLastKnownLocation(it)
+                } catch (e: SecurityException) {
+                    null
+                }
+            }.maxByOrNull { it.time }
+            if (last != null && System.currentTimeMillis() - last.time < 6 * 3_600_000L) {
+                place(last)
+                return
+            }
+            val p = listOf("fused", LocationManager.NETWORK_PROVIDER).firstOrNull { it in names }
+            if (p == null) {
+                place(last)
+                return
+            }
+            val h = Handler(Looper.getMainLooper())
+            var done = false
+            val l = object : LocationListener {
+                override fun onLocationChanged(location: Location) {
+                    if (done) return
+                    done = true
+                    lm.removeUpdates(this)
+                    place(location)
+                }
+
+                @Deprecated("Deprecated in Java")
+                override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) = Unit
+                override fun onProviderEnabled(provider: String) = Unit
+                override fun onProviderDisabled(provider: String) = Unit
+            }
+            lm.requestLocationUpdates(p, 0L, 0f, l, Looper.getMainLooper())
+            h.postDelayed({
+                if (!done) {
+                    done = true
+                    lm.removeUpdates(l)
+                    place(last)
+                }
+            }, 15_000)
+        } catch (e: Exception) {
+            place(null)
+        }
+    }
+
     private fun refreshPage() {
         if (loaded) web.evaluateJavascript("window.amalResume&&amalResume()", null)
     }
@@ -121,17 +241,17 @@ class MainActivity : Activity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 8) {
+            if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) findPlace() else place(null)
+            return
+        }
         refreshPage()
     }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (sheetOpen) {
-            sheetOpen = false
-            web.evaluateJavascript("window.amalCloseSheet&&amalCloseSheet()", null)
-        } else {
-            super.onBackPressed()
-        }
+        // The page goes back one step (sheet, sub-page, home tab); at home the app closes.
+        web.evaluateJavascript("window.amalBack?amalBack():false") { r -> if (r != "true") finish() }
     }
 
     private fun askNotifFirstTime() {
@@ -184,6 +304,30 @@ class MainActivity : Activity() {
             .put("notif", Reminders.canNotify(applicationContext))
             .put("exact", Reminders.canExact(applicationContext))
             .toString()
+
+        @JavascriptInterface
+        fun speak(text: String, lang: String) {
+            runOnUiThread { say(text, lang) }
+        }
+
+        @JavascriptInterface
+        fun hush() {
+            runOnUiThread {
+                pendingSay = null
+                tts?.stop()
+            }
+        }
+
+        @JavascriptInterface
+        fun locate() {
+            runOnUiThread {
+                if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                    findPlace()
+                } else {
+                    requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), 8)
+                }
+            }
+        }
 
         @JavascriptInterface
         fun setSheet(open: Boolean) {

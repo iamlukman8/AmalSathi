@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Fonts load from the internet when available; everything else works offline. -->
+    <!-- Only for checking updates; every dua, font and prayer time works offline. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Reminders -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -11,8 +11,18 @@
         android:name="android.permission.SCHEDULE_EXACT_ALARM"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Approximate place for prayer times, asked only when the user presses the button in settings -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
     <!-- In-app updates: install a newer version downloaded from the app's own GitHub releases -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- The phone's own text-to-speech engine -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"

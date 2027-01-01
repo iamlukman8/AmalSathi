@@ -12,8 +12,8 @@ import kotlin.math.sin
 import kotlin.math.tan
 
 /**
- * Prayer times, same formula as the app page: Karachi method (Fajr and Isha at 18°),
- * Hanafi Asr, as used in Bangladesh. Results are hours of the local day (e.g. 5.12 = 5:07).
+ * Prayer times, same formula as the app page: Karachi method (Fajr and Isha at 18°).
+ * Asr begins when a shadow is [asrFactor] times the object (1, or 2 for the Hanafi view). Results are hours of the local day (e.g. 5.12 = 5:07).
  */
 object Prayer {
     private const val RD = PI / 180.0
@@ -55,7 +55,7 @@ object Prayer {
         return Sun(asinD(sn(e) * sn(l)), q / 15.0 - ra)
     }
 
-    fun times(year: Int, month: Int, day: Int, lat: Double, lng: Double, tz: Double): Map<String, Double> {
+    fun times(year: Int, month: Int, day: Int, lat: Double, lng: Double, tz: Double, asrFactor: Int = 1): Map<String, Double> {
         val jd = julian(year, month, day) - lng / 360.0
 
         fun mid(t: Double) = fix(12 - sun(jd + t).eqt, 24.0)
@@ -69,7 +69,7 @@ object Prayer {
 
         fun asr(t: Double): Double {
             val dec = sun(jd + t).dec
-            return ang(-acotD(2 + tn(abs(lat - dec))), t, false)
+            return ang(-acotD(asrFactor + tn(abs(lat - dec))), t, false)
         }
 
         val first = mapOf(
