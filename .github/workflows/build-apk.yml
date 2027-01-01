@@ -27,27 +27,26 @@ jobs:
           java-version: '17'
 
       # One signing key for every build, so the app can update itself in place.
-      # It is created on the first build and kept in the Actions cache, never in the code.
-      - name: Restore the signing key
-        id: key
-        uses: actions/cache/restore@v4
-        with:
-          path: ~/.amal-key
-          key: amal-signing-key-v1
-
-      - name: Create the signing key (first build only)
-        if: steps.key.outputs.cache-hit != 'true'
+      # It lives in the repository secret AMAL_SIGNING_KEY ("password.base64-keystore"), never in the code.
+      # Without it the build stops here: an APK signed with another key could not update installed apps.
+      - name: Load the signing key
+        shell: bash
+        env:
+          AMAL_SIGNING_KEY: ${{ secrets.AMAL_SIGNING_KEY }}
         run: |
-          mkdir -p ~/.amal-key
-          keytool -genkeypair -keystore ~/.amal-key/amal.jks -alias amal -keyalg RSA -keysize 2048 \
-            -validity 12000 -storepass amalsathi-ci -keypass amalsathi-ci -dname "CN=Amal Sathi, O=LukMan, C=BD"
-
-      - name: Save the signing key
-        if: steps.key.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.amal-key
-          key: amal-signing-key-v1
+          if [ -z "$AMAL_SIGNING_KEY" ]; then
+            echo "::error::AMAL_SIGNING_KEY secret নেই। Settings > Secrets and variables > Actions-এ যোগ করুন।"
+            exit 1
+          fi
+          umask 077
+          KEY="$(printf '%s' "$AMAL_SIGNING_KEY" | tr -d '[:space:]')"
+          PASS="${KEY%%.*}"
+          echo "::add-mask::$PASS"
+          mkdir -p "$RUNNER_TEMP/amal-key"
+          printf '%s' "${KEY#*.}" | base64 -d > "$RUNNER_TEMP/amal-key/amal.jks"
+          keytool -list -keystore "$RUNNER_TEMP/amal-key/amal.jks" -storepass "$PASS" -alias amal > /dev/null
+          echo "AMAL_KEYSTORE=$RUNNER_TEMP/amal-key/amal.jks" >> "$GITHUB_ENV"
+          echo "AMAL_KS_PASS=$PASS" >> "$GITHUB_ENV"
 
       - name: Set up Gradle (with caching)
         uses: gradle/actions/setup-gradle@v4
@@ -56,7 +55,6 @@ jobs:
         shell: bash
         run: |
           chmod +x gradlew
-          export AMAL_KEYSTORE="$HOME/.amal-key/amal.jks" AMAL_KS_PASS=amalsathi-ci
           ./gradlew assembleRelease --stacktrace 2>&1 | tee build.log
 
       - name: Collect the APK
