@@ -1,0 +1,32 @@
+name: Key check
+on:
+  push:
+    branches: [ key-check ]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.amal-key
+          key: amal-signing-key-v1
+      - name: Report (public certificate fingerprint only)
+        shell: bash
+        run: |
+          {
+            echo "hit=${{ steps.key.outputs.cache-hit }}"
+            if [ -f ~/.amal-key/amal.jks ]; then
+              keytool -list -v -keystore ~/.amal-key/amal.jks -storepass amalsathi-ci | grep 'SHA256:'
+            else echo "no key file"; fi
+          } > key-status.txt
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -q --orphan key-status
+          git rm -rq --cached .
+          git add -f key-status.txt
+          git commit -qm "Key status"
+          git push -qf origin HEAD:key-status
