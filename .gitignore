@@ -10,3 +10,7 @@
 .cxx/
 *.apk
 *.aab
+
+# never commit the signing key
+*.jks
+*signing-key*.txt
